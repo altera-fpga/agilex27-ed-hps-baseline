@@ -62,7 +62,9 @@ Set the `dr_mode` property as follows.
 |---------|-------------|
 | [Yocto Linux (SD)](software/yocto_linux/README.md) | Linux BSP build, boot, and Simics bring-up (SD) |
 | [Yocto Linux (eMMC)](software/yocto_linux_emmc/README.md) | Linux BSP build for eMMC boot (demo only) |
+| [Docker Linux (SD)](software/docker_linux/README.md) | Yocto Linux with Docker Engine and packed images (SD) |
 | [Roll-your-own Linux](software/ryo_linux/README.md) | Minimal ATF/U-Boot/kernel SD boot image |
+| [FreeRTOS Hello World](software/freertos/README.md) | Single-core FreeRTOS hello world |
 
 ## Design overview
 ![Block Diagram Baseline design overview](images/baseline.svg)

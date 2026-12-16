@@ -1,0 +1,8 @@
+# ARM GNU toolchain downloaded by hello-world/build.sh
+arm-gnu-toolchain-*/
+
+# Build trees
+*/build/
+
+# Toolchain download sentinel
+*.done

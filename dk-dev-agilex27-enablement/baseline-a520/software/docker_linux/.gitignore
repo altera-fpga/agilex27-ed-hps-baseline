@@ -1,0 +1,13 @@
+/.gitconfig
+/build/
+/meta-altera-fpga/
+/meta-openembedded/
+/meta-virtualization/
+/meta-clang/
+/bitbake/
+/openembedded-core/
+/meta-yocto/
+/poky/
+/venv/
+/meta-custom/recipes-fpga/fpga-bitstream/files/*.rbf
+

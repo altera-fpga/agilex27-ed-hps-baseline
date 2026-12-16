@@ -158,7 +158,7 @@ software-$(1)-clean-sw:
 clean-sw: software-$(1)-clean-sw
 
 .PHONY: software-$(1)-build-sw
-software-$(1)-build-sw: $(if $(filter $(1),ryo_linux_sd baremetal_qspi),,output_files/$(strip $(2)).sof output_files/$(strip $(2)).core.rbf)
+software-$(1)-build-sw: $(if $(filter $(1),ryo_linux_sd baremetal_qspi freertos),,output_files/$(strip $(2)).sof output_files/$(strip $(2)).core.rbf)
 	$$(MAKE) --no-print-directory -f software/$(1).mk \
 		REVISION=$(strip $(2)) \
 		INSTALL_ROOT_BINARIES=$$(INSTALL_ROOT_BINARIES) \
@@ -167,7 +167,7 @@ software-$(1)-build-sw: $(if $(filter $(1),ryo_linux_sd baremetal_qspi),,output_
 		build-sw
 
 .PHONY: software-$(1)-install-sw
-software-$(1)-install-sw: $(if $(filter $(1),ryo_linux_sd baremetal_qspi),,output_files/$(strip $(2)).sof output_files/$(strip $(2)).core.rbf) | $$(INSTALL_ROOT_BINARIES) $$(INSTALL_ROOT_ARTIFACTS)
+software-$(1)-install-sw: $(if $(filter $(1),ryo_linux_sd baremetal_qspi freertos),,output_files/$(strip $(2)).sof output_files/$(strip $(2)).core.rbf) | $$(INSTALL_ROOT_BINARIES) $$(INSTALL_ROOT_ARTIFACTS)
 	$$(MAKE) --no-print-directory -f software/$(1).mk \
 		REVISION=$(strip $(2)) \
 		INSTALL_ROOT_BINARIES=$$(INSTALL_ROOT_BINARIES) \
