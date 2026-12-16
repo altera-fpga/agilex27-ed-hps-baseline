@@ -4,4 +4,6 @@
 SW_PROJECT_LIST += \
 yocto_linux_sd \
 yocto_linux_emmc \
-ryo_linux_sd
+docker_linux_sd \
+ryo_linux_sd \
+freertos

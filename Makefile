@@ -177,6 +177,8 @@ dummy-build-sw:
 .PHONY: dummy-install-sw
 dummy-install-sw:
 
+.PHONY: dummy-clean-sw
+dummy-clean-sw:
 
 # Create rules for subdirs
 TARGET_SUBDIR :=

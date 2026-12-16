@@ -37,15 +37,20 @@ if [[ "$COMMAND" != "clean" ]]; then
 fi
 
 # ============================
+# Paths: scenarios live under this script dir; Simics project deploys one level up
+# ============================
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SIMICS_PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+# ============================
 # Clean command
 # ============================
 if [[ "$COMMAND" == "clean" ]]; then
-    echo "[INFO] Cleaning Simics project files..."
+    echo "[INFO] Cleaning Simics project files in $SIMICS_PROJECT_DIR ..."
 
-    # Remove project files
+    # Remove project files from the shared Simics project directory
     (
-        PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-        cd "$PROJECT_ROOT" || { echo "[ERROR] Cannot cd to project root: $PROJECT_ROOT"; exit 1; }
+        cd "$SIMICS_PROJECT_DIR" || { echo "[ERROR] Cannot cd to Simics project dir: $SIMICS_PROJECT_DIR"; exit 1; }
         rm -rf \
             .modcache \
             .project-properties \
@@ -81,8 +86,8 @@ if [[ "$BOOTMODE" == "sdmmc" ]]; then
     # Define image file paths
     UBOOT_FILE="$BINARIES_PATH/u-boot-spl-dtb.bin"
     SDMMC_IMAGE_FILE="$BINARIES_PATH/gsrd-console-image-agilex27.rootfs.wic"
-    if [[ ! -f "$SDMMC_IMAGE_FILE" && -f "gsrd-console-image-agilex27.rootfs.wic" ]]; then
-        SDMMC_IMAGE_FILE="gsrd-console-image-agilex27.rootfs.wic"
+    if [[ ! -f "$SDMMC_IMAGE_FILE" && -f "$SCRIPT_DIR/gsrd-console-image-agilex27.rootfs.wic" ]]; then
+        SDMMC_IMAGE_FILE="$SCRIPT_DIR/gsrd-console-image-agilex27.rootfs.wic"
     fi
 
     # Log setup
@@ -115,8 +120,8 @@ elif [[ "$BOOTMODE" == "backdoor" ]]; then
     IMAGE_FILE="$BINARIES_PATH/Image"
     DTB_FILE="$BINARIES_PATH/socfpga_agilex27_socdk.dtb"
     BACKDOOR_IMAGE_FILE="$BINARIES_PATH/console-image-minimal-agilex27.rootfs.cpio.gz.u-boot"
-    if [[ ! -f "$BACKDOOR_IMAGE_FILE" && -f "console-image-minimal-agilex27.rootfs.cpio.gz.u-boot" ]]; then
-        BACKDOOR_IMAGE_FILE="console-image-minimal-agilex27.rootfs.cpio.gz.u-boot"
+    if [[ ! -f "$BACKDOOR_IMAGE_FILE" && -f "$SCRIPT_DIR/console-image-minimal-agilex27.rootfs.cpio.gz.u-boot" ]]; then
+        BACKDOOR_IMAGE_FILE="$SCRIPT_DIR/console-image-minimal-agilex27.rootfs.cpio.gz.u-boot"
     fi
 
     # Log setup
@@ -151,22 +156,26 @@ elif [[ "$BOOTMODE" == "backdoor" ]]; then
 fi
 
 # ============================
-# Deploy & Build Simics project
+# Deploy & Build Simics project (shared under simics/)
 # ============================
-echo "[INFO] Checking for existing Simics project..."
+echo "[INFO] Checking for existing Simics project in $SIMICS_PROJECT_DIR ..."
 SIMICS_TARGET="targets/agilex27-universal/agilex27-universal.simics"
 SIMICS_BINARY="./simics"
 
-if find modules -type f \( -name "Makefile" -o -name "*.py" \) | grep -q . && [[ -f "$SIMICS_TARGET" && -f "$SIMICS_BINARY" ]]; then
-        echo "[INFO] Existing Simics project and binary detected. Skipping deploy and build."
-else
-    echo "[INFO] Simics project or binary missing. Deploying and building..."
-    simics_intelfpga_cli --deploy agilex27-universal
-    make
-fi
+(
+    cd "$SIMICS_PROJECT_DIR" || { echo "[ERROR] Cannot cd to Simics project dir: $SIMICS_PROJECT_DIR"; exit 1; }
 
-# ============================
-# Launch simulation
-# ============================
-echo "[INFO] Starting Simics simulation with scenario $SIMICS_SCENARIO ..."
-./simics "$SIMICS_SCENARIO"
+    if find modules -type f \( -name "Makefile" -o -name "*.py" \) | grep -q . && [[ -f "$SIMICS_TARGET" && -f "$SIMICS_BINARY" ]]; then
+            echo "[INFO] Existing Simics project and binary detected. Skipping deploy and build."
+    else
+        echo "[INFO] Simics project or binary missing. Deploying and building..."
+        simics_alterafpga_cli --deploy agilex27-universal
+        make
+    fi
+
+    # ============================
+    # Launch simulation
+    # ============================
+    echo "[INFO] Starting Simics simulation with scenario $SCRIPT_DIR/$SIMICS_SCENARIO ..."
+    ./simics "$SCRIPT_DIR/$SIMICS_SCENARIO"
+)

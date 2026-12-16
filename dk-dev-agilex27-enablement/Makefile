@@ -26,8 +26,8 @@ HOSTNAME := $(shell hostname)
 PLATFORM_NAME ?= $(lastword $(subst /, ,$(abspath $(THIS_MK_DIR))))
 
 # Set defaults
-INSTALL_ROOT_BINARIES ?= $(THIS_MK_DIR)/install/designs
-INSTALL_ROOT_DESIGNS ?= $(THIS_MK_DIR)/install/binaries
+INSTALL_ROOT_BINARIES ?= $(THIS_MK_DIR)/install/binaries
+INSTALL_ROOT_DESIGNS ?= $(THIS_MK_DIR)/install/designs
 INSTALL_ROOT_ARTIFACTS ?= $(THIS_MK_DIR)/install/artifacts
 
 ##############################################################################
