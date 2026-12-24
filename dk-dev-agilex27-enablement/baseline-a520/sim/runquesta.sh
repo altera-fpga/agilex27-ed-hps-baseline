@@ -10,6 +10,10 @@ DESIGN_ROOT_DIR="$(realpath $SCRIPT_DIR/..)"
 # Toplevel sim script generation (match runvcs.sh)
 SIM_SCRIPT_GEN_DIR=$DESIGN_ROOT_DIR/sim_setup_baseline_a520
 
+# +define+QUARTUS_SIMICS keeps the HPS model's built-in H2F/LWH2F stimulus and
+# its F2SOC / lw_noc2soc response threads off. baseline_a520_tb.sv owns those
+# responses.
+
 # ------------------------------------------------------------------------------
 # Ensure nios_mem.hex is present in *this* simulation run directory.
 # Questa/memory init typically looks for it relative to the current working dir.
@@ -96,18 +100,23 @@ fi
 vsim -c -do "
 	set QSYS_SIMDIR $SIM_SCRIPT_GEN_DIR;
 	source $SIM_SCRIPT_GEN_DIR/mentor/msim_setup.tcl;
+	set USER_DEFINED_VERILOG_COMPILE_OPTIONS \"+define+QUARTUS_SIMICS\";
 	set TOP_LEVEL_NAME testbench;
 	dev_com;
+	if {![check_precomp_device \$PRECOMP_DEVICE_LIB_FILE \$FORCE_MODELSIM_AE_SELECTION \$ENABLE_QE_LIBRARY_COMPILATION]} {
+		ensure_lib ./libraries/km_hps_ver/;
+		vmap km_hps_ver ./libraries/km_hps_ver/;
+		vlog -sv +define+QUARTUS_SIMICS -timescale=1ps/1ps -suppress 13314 -work km_hps_ver \$DEVICES_SIM_LIB_DIR/km_hps_ncrypt.sv;
+	};
 	com;
-	vlog -sv $DESIGN_ROOT_DIR/src/debounce.sv;
-	vlog -sv $DESIGN_ROOT_DIR/src/clocks_and_resets.sv;
-	vlog -sv $DESIGN_ROOT_DIR/baseline_a520.sv;
-	vlog -sv $DESIGN_ROOT_DIR/sim/hps_h2f_pkg.sv;
-	vlog -sv $DESIGN_ROOT_DIR/sim/hps_h2f_lw_pkg.sv;
-	vlog -sv -timescale 1ps/1ps $DESIGN_ROOT_DIR/sim/bridges_clk_rst.sv -L altera_km_lnsim_ver -L nextgen_km_hps_ver;
-	vlog -sv -timescale 1ps/1ps $DESIGN_ROOT_DIR/sim/hps_bridges_bfms.sv -L altera_km_lnsim_ver -L nextgen_km_hps_ver;
-	vlog -sv -timescale 1ps/1ps $DESIGN_ROOT_DIR/sim/baseline_a520_tb.sv -L altera_km_lnsim_ver -L nextgen_km_hps_ver;
-	set USER_DEFINED_ELAB_OPTIONS \"-suppress 14408  -voptargs=-svext=+adta\";
+	vlog -sv +define+QUARTUS_SIMICS $DESIGN_ROOT_DIR/src/debounce.sv;
+	vlog -sv +define+QUARTUS_SIMICS $DESIGN_ROOT_DIR/src/clocks_and_resets.sv;
+	vlog -sv +define+QUARTUS_SIMICS $DESIGN_ROOT_DIR/baseline_a520.sv;
+	vlog -sv +define+QUARTUS_SIMICS $DESIGN_ROOT_DIR/sim/hps_h2f_pkg.sv;
+	vlog -sv +define+QUARTUS_SIMICS $DESIGN_ROOT_DIR/sim/hps_h2f_lw_pkg.sv;
+	vlog -sv +define+QUARTUS_SIMICS -timescale 1ps/1ps $DESIGN_ROOT_DIR/sim/bridges_clk_rst.sv -L altera_common_ver -L km_hps_ver;
+	vlog -sv +define+QUARTUS_SIMICS -timescale 1ps/1ps $DESIGN_ROOT_DIR/sim/baseline_a520_tb.sv -L altera_common_ver -L km_hps_ver;
+	set USER_DEFINED_ELAB_OPTIONS \"-suppress 14408,16154  -voptargs=-svext=+adta\";
 	elab_debug;
 	run -all"
 

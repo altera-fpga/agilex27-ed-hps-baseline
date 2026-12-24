@@ -14,14 +14,14 @@ Altera and sold by Altera or its authorized distributors.-->
   <ipxact:vendor>Altera</ipxact:vendor>
   <ipxact:library>fabric_subsys_u_ace5lite_cache_coherency_translator</ipxact:library>
   <ipxact:name>u_ace5lite_cache_coherency_translator</ipxact:name>
-  <ipxact:version>2.1.7</ipxact:version>
+  <ipxact:version>2.2.0</ipxact:version>
   <ipxact:busInterfaces>
     <ipxact:busInterface>
       <ipxact:name>clk</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="clock" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="clock" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="clock" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="clock" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -55,10 +55,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>reset</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="reset" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="reset" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="reset" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="reset" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -87,10 +87,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>m_ace5lite</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="ace5lite" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="ace5lite" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="ace5lite" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="ace5lite" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -222,6 +222,22 @@ Altera and sold by Altera or its authorized distributors.-->
             </ipxact:portMap>
             <ipxact:portMap>
               <ipxact:logicalPort>
+                <ipxact:name>awmmusecsid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>m_ace5lite_awmmusecsid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>awmmusid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>m_ace5lite_awmmusid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
                 <ipxact:name>awuser</ipxact:name>
               </ipxact:logicalPort>
               <ipxact:physicalPort>
@@ -270,14 +286,6 @@ Altera and sold by Altera or its authorized distributors.-->
             </ipxact:portMap>
             <ipxact:portMap>
               <ipxact:logicalPort>
-                <ipxact:name>wuser</ipxact:name>
-              </ipxact:logicalPort>
-              <ipxact:physicalPort>
-                <ipxact:name>m_ace5lite_wuser</ipxact:name>
-              </ipxact:physicalPort>
-            </ipxact:portMap>
-            <ipxact:portMap>
-              <ipxact:logicalPort>
                 <ipxact:name>wvalid</ipxact:name>
               </ipxact:logicalPort>
               <ipxact:physicalPort>
@@ -306,14 +314,6 @@ Altera and sold by Altera or its authorized distributors.-->
               </ipxact:logicalPort>
               <ipxact:physicalPort>
                 <ipxact:name>m_ace5lite_bresp</ipxact:name>
-              </ipxact:physicalPort>
-            </ipxact:portMap>
-            <ipxact:portMap>
-              <ipxact:logicalPort>
-                <ipxact:name>buser</ipxact:name>
-              </ipxact:logicalPort>
-              <ipxact:physicalPort>
-                <ipxact:name>m_ace5lite_buser</ipxact:name>
               </ipxact:physicalPort>
             </ipxact:portMap>
             <ipxact:portMap>
@@ -430,6 +430,22 @@ Altera and sold by Altera or its authorized distributors.-->
             </ipxact:portMap>
             <ipxact:portMap>
               <ipxact:logicalPort>
+                <ipxact:name>armmusecsid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>m_ace5lite_armmusecsid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
+                <ipxact:name>armmusid</ipxact:name>
+              </ipxact:logicalPort>
+              <ipxact:physicalPort>
+                <ipxact:name>m_ace5lite_armmusid</ipxact:name>
+              </ipxact:physicalPort>
+            </ipxact:portMap>
+            <ipxact:portMap>
+              <ipxact:logicalPort>
                 <ipxact:name>aruser</ipxact:name>
               </ipxact:logicalPort>
               <ipxact:physicalPort>
@@ -498,14 +514,6 @@ Altera and sold by Altera or its authorized distributors.-->
               </ipxact:logicalPort>
               <ipxact:physicalPort>
                 <ipxact:name>m_ace5lite_rready</ipxact:name>
-              </ipxact:physicalPort>
-            </ipxact:portMap>
-            <ipxact:portMap>
-              <ipxact:logicalPort>
-                <ipxact:name>ruser</ipxact:name>
-              </ipxact:logicalPort>
-              <ipxact:physicalPort>
-                <ipxact:name>m_ace5lite_ruser</ipxact:name>
               </ipxact:physicalPort>
             </ipxact:portMap>
           </ipxact:portMaps>
@@ -617,10 +625,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>s_axi</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="axi4" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="axi4" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="axi4" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="axi4" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -760,14 +768,6 @@ Altera and sold by Altera or its authorized distributors.-->
             </ipxact:portMap>
             <ipxact:portMap>
               <ipxact:logicalPort>
-                <ipxact:name>wuser</ipxact:name>
-              </ipxact:logicalPort>
-              <ipxact:physicalPort>
-                <ipxact:name>s_axi_wuser</ipxact:name>
-              </ipxact:physicalPort>
-            </ipxact:portMap>
-            <ipxact:portMap>
-              <ipxact:logicalPort>
                 <ipxact:name>bid</ipxact:name>
               </ipxact:logicalPort>
               <ipxact:physicalPort>
@@ -796,14 +796,6 @@ Altera and sold by Altera or its authorized distributors.-->
               </ipxact:logicalPort>
               <ipxact:physicalPort>
                 <ipxact:name>s_axi_bready</ipxact:name>
-              </ipxact:physicalPort>
-            </ipxact:portMap>
-            <ipxact:portMap>
-              <ipxact:logicalPort>
-                <ipxact:name>buser</ipxact:name>
-              </ipxact:logicalPort>
-              <ipxact:physicalPort>
-                <ipxact:name>s_axi_buser</ipxact:name>
               </ipxact:physicalPort>
             </ipxact:portMap>
             <ipxact:portMap>
@@ -948,14 +940,6 @@ Altera and sold by Altera or its authorized distributors.-->
               </ipxact:logicalPort>
               <ipxact:physicalPort>
                 <ipxact:name>s_axi_rready</ipxact:name>
-              </ipxact:physicalPort>
-            </ipxact:portMap>
-            <ipxact:portMap>
-              <ipxact:logicalPort>
-                <ipxact:name>ruser</ipxact:name>
-              </ipxact:logicalPort>
-              <ipxact:physicalPort>
-                <ipxact:name>s_axi_ruser</ipxact:name>
               </ipxact:physicalPort>
             </ipxact:portMap>
           </ipxact:portMaps>
@@ -1198,7 +1182,7 @@ Altera and sold by Altera or its authorized distributors.-->
           <ipxact:vectors>
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
+              <ipxact:right>6</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -1465,13 +1449,44 @@ Altera and sold by Altera or its authorized distributors.-->
         </ipxact:wire>
       </ipxact:port>
       <ipxact:port>
+        <ipxact:name>m_ace5lite_awmmusecsid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors></ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>m_ace5lite_awmmusid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>15</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
         <ipxact:name>m_ace5lite_awuser</ipxact:name>
         <ipxact:wire>
           <ipxact:direction>out</ipxact:direction>
           <ipxact:vectors>
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
+              <ipxact:right>15</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -1558,24 +1573,6 @@ Altera and sold by Altera or its authorized distributors.-->
         </ipxact:wire>
       </ipxact:port>
       <ipxact:port>
-        <ipxact:name>m_ace5lite_wuser</ipxact:name>
-        <ipxact:wire>
-          <ipxact:direction>out</ipxact:direction>
-          <ipxact:vectors>
-            <ipxact:vector>
-              <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
-            </ipxact:vector>
-          </ipxact:vectors>
-          <ipxact:wireTypeDefs>
-            <ipxact:wireTypeDef>
-              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
-              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
-            </ipxact:wireTypeDef>
-          </ipxact:wireTypeDefs>
-        </ipxact:wire>
-      </ipxact:port>
-      <ipxact:port>
         <ipxact:name>m_ace5lite_wvalid</ipxact:name>
         <ipxact:wire>
           <ipxact:direction>out</ipxact:direction>
@@ -1608,7 +1605,7 @@ Altera and sold by Altera or its authorized distributors.-->
           <ipxact:vectors>
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
+              <ipxact:right>6</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -1627,24 +1624,6 @@ Altera and sold by Altera or its authorized distributors.-->
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
               <ipxact:right>1</ipxact:right>
-            </ipxact:vector>
-          </ipxact:vectors>
-          <ipxact:wireTypeDefs>
-            <ipxact:wireTypeDef>
-              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
-              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
-            </ipxact:wireTypeDef>
-          </ipxact:wireTypeDefs>
-        </ipxact:wire>
-      </ipxact:port>
-      <ipxact:port>
-        <ipxact:name>m_ace5lite_buser</ipxact:name>
-        <ipxact:wire>
-          <ipxact:direction>in</ipxact:direction>
-          <ipxact:vectors>
-            <ipxact:vector>
-              <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -1688,7 +1667,7 @@ Altera and sold by Altera or its authorized distributors.-->
           <ipxact:vectors>
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
+              <ipxact:right>6</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -1893,13 +1872,44 @@ Altera and sold by Altera or its authorized distributors.-->
         </ipxact:wire>
       </ipxact:port>
       <ipxact:port>
+        <ipxact:name>m_ace5lite_armmusecsid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors></ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
+        <ipxact:name>m_ace5lite_armmusid</ipxact:name>
+        <ipxact:wire>
+          <ipxact:direction>out</ipxact:direction>
+          <ipxact:vectors>
+            <ipxact:vector>
+              <ipxact:left>0</ipxact:left>
+              <ipxact:right>15</ipxact:right>
+            </ipxact:vector>
+          </ipxact:vectors>
+          <ipxact:wireTypeDefs>
+            <ipxact:wireTypeDef>
+              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
+              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
+            </ipxact:wireTypeDef>
+          </ipxact:wireTypeDefs>
+        </ipxact:wire>
+      </ipxact:port>
+      <ipxact:port>
         <ipxact:name>m_ace5lite_aruser</ipxact:name>
         <ipxact:wire>
           <ipxact:direction>out</ipxact:direction>
           <ipxact:vectors>
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
+              <ipxact:right>15</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -1943,7 +1953,7 @@ Altera and sold by Altera or its authorized distributors.-->
           <ipxact:vectors>
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
+              <ipxact:right>6</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -2030,31 +2040,13 @@ Altera and sold by Altera or its authorized distributors.-->
         </ipxact:wire>
       </ipxact:port>
       <ipxact:port>
-        <ipxact:name>m_ace5lite_ruser</ipxact:name>
-        <ipxact:wire>
-          <ipxact:direction>in</ipxact:direction>
-          <ipxact:vectors>
-            <ipxact:vector>
-              <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
-            </ipxact:vector>
-          </ipxact:vectors>
-          <ipxact:wireTypeDefs>
-            <ipxact:wireTypeDef>
-              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
-              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
-            </ipxact:wireTypeDef>
-          </ipxact:wireTypeDefs>
-        </ipxact:wire>
-      </ipxact:port>
-      <ipxact:port>
         <ipxact:name>s_axi_awid</ipxact:name>
         <ipxact:wire>
           <ipxact:direction>in</ipxact:direction>
           <ipxact:vectors>
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
+              <ipxact:right>6</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -2324,31 +2316,13 @@ Altera and sold by Altera or its authorized distributors.-->
         </ipxact:wire>
       </ipxact:port>
       <ipxact:port>
-        <ipxact:name>s_axi_wuser</ipxact:name>
-        <ipxact:wire>
-          <ipxact:direction>in</ipxact:direction>
-          <ipxact:vectors>
-            <ipxact:vector>
-              <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
-            </ipxact:vector>
-          </ipxact:vectors>
-          <ipxact:wireTypeDefs>
-            <ipxact:wireTypeDef>
-              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
-              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
-            </ipxact:wireTypeDef>
-          </ipxact:wireTypeDefs>
-        </ipxact:wire>
-      </ipxact:port>
-      <ipxact:port>
         <ipxact:name>s_axi_bid</ipxact:name>
         <ipxact:wire>
           <ipxact:direction>out</ipxact:direction>
           <ipxact:vectors>
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
+              <ipxact:right>6</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -2404,31 +2378,13 @@ Altera and sold by Altera or its authorized distributors.-->
         </ipxact:wire>
       </ipxact:port>
       <ipxact:port>
-        <ipxact:name>s_axi_buser</ipxact:name>
-        <ipxact:wire>
-          <ipxact:direction>out</ipxact:direction>
-          <ipxact:vectors>
-            <ipxact:vector>
-              <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
-            </ipxact:vector>
-          </ipxact:vectors>
-          <ipxact:wireTypeDefs>
-            <ipxact:wireTypeDef>
-              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
-              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
-            </ipxact:wireTypeDef>
-          </ipxact:wireTypeDefs>
-        </ipxact:wire>
-      </ipxact:port>
-      <ipxact:port>
         <ipxact:name>s_axi_arid</ipxact:name>
         <ipxact:wire>
           <ipxact:direction>in</ipxact:direction>
           <ipxact:vectors>
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
+              <ipxact:right>6</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -2629,7 +2585,7 @@ Altera and sold by Altera or its authorized distributors.-->
           <ipxact:vectors>
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
+              <ipxact:right>6</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -2715,24 +2671,6 @@ Altera and sold by Altera or its authorized distributors.-->
           </ipxact:wireTypeDefs>
         </ipxact:wire>
       </ipxact:port>
-      <ipxact:port>
-        <ipxact:name>s_axi_ruser</ipxact:name>
-        <ipxact:wire>
-          <ipxact:direction>out</ipxact:direction>
-          <ipxact:vectors>
-            <ipxact:vector>
-              <ipxact:left>0</ipxact:left>
-              <ipxact:right>7</ipxact:right>
-            </ipxact:vector>
-          </ipxact:vectors>
-          <ipxact:wireTypeDefs>
-            <ipxact:wireTypeDef>
-              <ipxact:typeName>STD_LOGIC_VECTOR</ipxact:typeName>
-              <ipxact:viewRef>QUARTUS_SYNTH</ipxact:viewRef>
-            </ipxact:wireTypeDef>
-          </ipxact:wireTypeDefs>
-        </ipxact:wire>
-      </ipxact:port>
     </ipxact:ports>
   </ipxact:model>
   <ipxact:vendorExtensions>
@@ -2740,7 +2678,7 @@ Altera and sold by Altera or its authorized distributors.-->
       <ipxact:vendor>Altera</ipxact:vendor>
       <ipxact:library>fabric_subsys_u_ace5lite_cache_coherency_translator</ipxact:library>
       <ipxact:name>altera_ace5lite_cache_coherency_translator</ipxact:name>
-      <ipxact:version>2.1.7</ipxact:version>
+      <ipxact:version>2.2.0</ipxact:version>
     </altera:entity_info>
     <altera:altera_module_parameters>
       <ipxact:parameters>
@@ -2842,7 +2780,7 @@ Altera and sold by Altera or its authorized distributors.-->
         <ipxact:parameter parameterId="ENABLE_MMU" type="int">
           <ipxact:name>ENABLE_MMU</ipxact:name>
           <ipxact:displayName>MMU SIGNALS</ipxact:displayName>
-          <ipxact:value>0</ipxact:value>
+          <ipxact:value>1</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="ENABLE_STASH" type="int">
           <ipxact:name>ENABLE_STASH</ipxact:name>
@@ -2857,22 +2795,22 @@ Altera and sold by Altera or its authorized distributors.-->
         <ipxact:parameter parameterId="AWMMUSECSID_OVERRIDE" type="int">
           <ipxact:name>AWMMUSECSID_OVERRIDE</ipxact:name>
           <ipxact:displayName>AWMMUSECSID_OVERRIDE</ipxact:displayName>
-          <ipxact:value>0</ipxact:value>
+          <ipxact:value>1</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="AWMMUSID_OVERRIDE" type="string">
           <ipxact:name>AWMMUSID_OVERRIDE</ipxact:name>
           <ipxact:displayName>AWMMUSID_OVERRIDE</ipxact:displayName>
-          <ipxact:value>0</ipxact:value>
+          <ipxact:value>1</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="ARMMUSECSID_OVERRIDE" type="int">
           <ipxact:name>ARMMUSECSID_OVERRIDE</ipxact:name>
           <ipxact:displayName>ARMMUSECSID_OVERRIDE</ipxact:displayName>
-          <ipxact:value>0</ipxact:value>
+          <ipxact:value>1</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="ARMMUSID_OVERRIDE" type="string">
           <ipxact:name>ARMMUSID_OVERRIDE</ipxact:name>
           <ipxact:displayName>ARMMUSID_OVERRIDE</ipxact:displayName>
-          <ipxact:value>0</ipxact:value>
+          <ipxact:value>1</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="SID_WIDTH" type="string">
           <ipxact:name>SID_WIDTH</ipxact:name>
@@ -2887,27 +2825,67 @@ Altera and sold by Altera or its authorized distributors.-->
         <ipxact:parameter parameterId="AXM_ID_WIDTH" type="int">
           <ipxact:name>AXM_ID_WIDTH</ipxact:name>
           <ipxact:displayName>AXM ID Width</ipxact:displayName>
-          <ipxact:value>8</ipxact:value>
+          <ipxact:value>7</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="AXS_ID_WIDTH" type="int">
           <ipxact:name>AXS_ID_WIDTH</ipxact:name>
           <ipxact:displayName>AXS ID Width</ipxact:displayName>
-          <ipxact:value>8</ipxact:value>
+          <ipxact:value>7</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="DATA_WIDTH" type="int">
           <ipxact:name>DATA_WIDTH</ipxact:name>
           <ipxact:displayName>Data Width</ipxact:displayName>
           <ipxact:value>256</ipxact:value>
         </ipxact:parameter>
-        <ipxact:parameter parameterId="ARUSER_OVERRIDE" type="string">
+        <ipxact:parameter parameterId="ARUSER_OVERRIDE" type="int">
           <ipxact:name>ARUSER_OVERRIDE</ipxact:name>
           <ipxact:displayName>ARUSER_OVERRIDE</ipxact:displayName>
           <ipxact:value>4</ipxact:value>
         </ipxact:parameter>
-        <ipxact:parameter parameterId="AWUSER_OVERRIDE" type="string">
+        <ipxact:parameter parameterId="AWUSER_OVERRIDE" type="int">
           <ipxact:name>AWUSER_OVERRIDE</ipxact:name>
           <ipxact:displayName>AWUSER_OVERRIDE</ipxact:displayName>
           <ipxact:value>4</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="USE_WUSER" type="int">
+          <ipxact:name>USE_WUSER</ipxact:name>
+          <ipxact:displayName>USE_WUSER</ipxact:displayName>
+          <ipxact:value>0</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="USE_BUSER" type="int">
+          <ipxact:name>USE_BUSER</ipxact:name>
+          <ipxact:displayName>USE_BUSER</ipxact:displayName>
+          <ipxact:value>0</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="USE_RUSER" type="int">
+          <ipxact:name>USE_RUSER</ipxact:name>
+          <ipxact:displayName>USE_RUSER</ipxact:displayName>
+          <ipxact:value>0</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="AWUSER_WIDTH" type="int">
+          <ipxact:name>AWUSER_WIDTH</ipxact:name>
+          <ipxact:displayName>AWUSER Width</ipxact:displayName>
+          <ipxact:value>16</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="ARUSER_WIDTH" type="int">
+          <ipxact:name>ARUSER_WIDTH</ipxact:name>
+          <ipxact:displayName>ARUSER Width</ipxact:displayName>
+          <ipxact:value>16</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="WUSER_WIDTH" type="int">
+          <ipxact:name>WUSER_WIDTH</ipxact:name>
+          <ipxact:displayName>WUSER Width</ipxact:displayName>
+          <ipxact:value>8</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="RUSER_WIDTH" type="int">
+          <ipxact:name>RUSER_WIDTH</ipxact:name>
+          <ipxact:displayName>RUSER Width</ipxact:displayName>
+          <ipxact:value>8</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="BUSER_WIDTH" type="int">
+          <ipxact:name>BUSER_WIDTH</ipxact:name>
+          <ipxact:displayName>BUSER Width</ipxact:displayName>
+          <ipxact:value>8</ipxact:value>
         </ipxact:parameter>
       </ipxact:parameters>
     </altera:altera_module_parameters>
@@ -2921,7 +2899,7 @@ Altera and sold by Altera or its authorized distributors.-->
         <ipxact:parameter parameterId="device" type="string">
           <ipxact:name>device</ipxact:name>
           <ipxact:displayName>Device</ipxact:displayName>
-          <ipxact:value>A27_WHITEBOARD_PART</ipxact:value>
+          <ipxact:value>A27F031BN24AEFXR0</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="deviceFamily" type="string">
           <ipxact:name>deviceFamily</ipxact:name>
@@ -2953,6 +2931,11 @@ Altera and sold by Altera or its authorized distributors.-->
    }
    element u_ace5lite_cache_coherency_translator
    {
+      datum _originalVersion
+      {
+         value = "2.1.7";
+         type = "String";
+      }
       datum _sortIndex
       {
          value = "0";
@@ -3046,7 +3029,7 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;name&gt;m_ace5lite_awid&lt;/name&gt;
                     &lt;role&gt;awid&lt;/role&gt;
                     &lt;direction&gt;Output&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
+                    &lt;width&gt;7&lt;/width&gt;
                     &lt;lowerBound&gt;0&lt;/lowerBound&gt;
                     &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
@@ -3187,10 +3170,28 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
                 &lt;/port&gt;
                 &lt;port&gt;
+                    &lt;name&gt;m_ace5lite_awmmusecsid&lt;/name&gt;
+                    &lt;role&gt;awmmusecsid&lt;/role&gt;
+                    &lt;direction&gt;Output&lt;/direction&gt;
+                    &lt;width&gt;1&lt;/width&gt;
+                    &lt;lowerBound&gt;0&lt;/lowerBound&gt;
+                    &lt;vhdlType&gt;STD_LOGIC&lt;/vhdlType&gt;
+                    &lt;terminationValue&gt;0&lt;/terminationValue&gt;
+                &lt;/port&gt;
+                &lt;port&gt;
+                    &lt;name&gt;m_ace5lite_awmmusid&lt;/name&gt;
+                    &lt;role&gt;awmmusid&lt;/role&gt;
+                    &lt;direction&gt;Output&lt;/direction&gt;
+                    &lt;width&gt;16&lt;/width&gt;
+                    &lt;lowerBound&gt;0&lt;/lowerBound&gt;
+                    &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
+                    &lt;terminationValue&gt;0&lt;/terminationValue&gt;
+                &lt;/port&gt;
+                &lt;port&gt;
                     &lt;name&gt;m_ace5lite_awuser&lt;/name&gt;
                     &lt;role&gt;awuser&lt;/role&gt;
                     &lt;direction&gt;Output&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
+                    &lt;width&gt;16&lt;/width&gt;
                     &lt;lowerBound&gt;0&lt;/lowerBound&gt;
                     &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
@@ -3241,15 +3242,6 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
                 &lt;/port&gt;
                 &lt;port&gt;
-                    &lt;name&gt;m_ace5lite_wuser&lt;/name&gt;
-                    &lt;role&gt;wuser&lt;/role&gt;
-                    &lt;direction&gt;Output&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
-                    &lt;lowerBound&gt;0&lt;/lowerBound&gt;
-                    &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
-                    &lt;terminationValue&gt;0&lt;/terminationValue&gt;
-                &lt;/port&gt;
-                &lt;port&gt;
                     &lt;name&gt;m_ace5lite_wvalid&lt;/name&gt;
                     &lt;role&gt;wvalid&lt;/role&gt;
                     &lt;direction&gt;Output&lt;/direction&gt;
@@ -3271,7 +3263,7 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;name&gt;m_ace5lite_bid&lt;/name&gt;
                     &lt;role&gt;bid&lt;/role&gt;
                     &lt;direction&gt;Input&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
+                    &lt;width&gt;7&lt;/width&gt;
                     &lt;lowerBound&gt;0&lt;/lowerBound&gt;
                     &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
@@ -3281,15 +3273,6 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;role&gt;bresp&lt;/role&gt;
                     &lt;direction&gt;Input&lt;/direction&gt;
                     &lt;width&gt;2&lt;/width&gt;
-                    &lt;lowerBound&gt;0&lt;/lowerBound&gt;
-                    &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
-                    &lt;terminationValue&gt;0&lt;/terminationValue&gt;
-                &lt;/port&gt;
-                &lt;port&gt;
-                    &lt;name&gt;m_ace5lite_buser&lt;/name&gt;
-                    &lt;role&gt;buser&lt;/role&gt;
-                    &lt;direction&gt;Input&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
                     &lt;lowerBound&gt;0&lt;/lowerBound&gt;
                     &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
@@ -3316,7 +3299,7 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;name&gt;m_ace5lite_arid&lt;/name&gt;
                     &lt;role&gt;arid&lt;/role&gt;
                     &lt;direction&gt;Output&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
+                    &lt;width&gt;7&lt;/width&gt;
                     &lt;lowerBound&gt;0&lt;/lowerBound&gt;
                     &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
@@ -3421,10 +3404,28 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
                 &lt;/port&gt;
                 &lt;port&gt;
+                    &lt;name&gt;m_ace5lite_armmusecsid&lt;/name&gt;
+                    &lt;role&gt;armmusecsid&lt;/role&gt;
+                    &lt;direction&gt;Output&lt;/direction&gt;
+                    &lt;width&gt;1&lt;/width&gt;
+                    &lt;lowerBound&gt;0&lt;/lowerBound&gt;
+                    &lt;vhdlType&gt;STD_LOGIC&lt;/vhdlType&gt;
+                    &lt;terminationValue&gt;0&lt;/terminationValue&gt;
+                &lt;/port&gt;
+                &lt;port&gt;
+                    &lt;name&gt;m_ace5lite_armmusid&lt;/name&gt;
+                    &lt;role&gt;armmusid&lt;/role&gt;
+                    &lt;direction&gt;Output&lt;/direction&gt;
+                    &lt;width&gt;16&lt;/width&gt;
+                    &lt;lowerBound&gt;0&lt;/lowerBound&gt;
+                    &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
+                    &lt;terminationValue&gt;0&lt;/terminationValue&gt;
+                &lt;/port&gt;
+                &lt;port&gt;
                     &lt;name&gt;m_ace5lite_aruser&lt;/name&gt;
                     &lt;role&gt;aruser&lt;/role&gt;
                     &lt;direction&gt;Output&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
+                    &lt;width&gt;16&lt;/width&gt;
                     &lt;lowerBound&gt;0&lt;/lowerBound&gt;
                     &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
@@ -3451,7 +3452,7 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;name&gt;m_ace5lite_rid&lt;/name&gt;
                     &lt;role&gt;rid&lt;/role&gt;
                     &lt;direction&gt;Input&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
+                    &lt;width&gt;7&lt;/width&gt;
                     &lt;lowerBound&gt;0&lt;/lowerBound&gt;
                     &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
@@ -3499,15 +3500,6 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;width&gt;1&lt;/width&gt;
                     &lt;lowerBound&gt;0&lt;/lowerBound&gt;
                     &lt;vhdlType&gt;STD_LOGIC&lt;/vhdlType&gt;
-                    &lt;terminationValue&gt;0&lt;/terminationValue&gt;
-                &lt;/port&gt;
-                &lt;port&gt;
-                    &lt;name&gt;m_ace5lite_ruser&lt;/name&gt;
-                    &lt;role&gt;ruser&lt;/role&gt;
-                    &lt;direction&gt;Input&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
-                    &lt;lowerBound&gt;0&lt;/lowerBound&gt;
-                    &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
                 &lt;/port&gt;
             &lt;/ports&gt;
@@ -3608,7 +3600,7 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;name&gt;s_axi_awid&lt;/name&gt;
                     &lt;role&gt;awid&lt;/role&gt;
                     &lt;direction&gt;Input&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
+                    &lt;width&gt;7&lt;/width&gt;
                     &lt;lowerBound&gt;0&lt;/lowerBound&gt;
                     &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
@@ -3758,19 +3750,10 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
                 &lt;/port&gt;
                 &lt;port&gt;
-                    &lt;name&gt;s_axi_wuser&lt;/name&gt;
-                    &lt;role&gt;wuser&lt;/role&gt;
-                    &lt;direction&gt;Input&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
-                    &lt;lowerBound&gt;0&lt;/lowerBound&gt;
-                    &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
-                    &lt;terminationValue&gt;0&lt;/terminationValue&gt;
-                &lt;/port&gt;
-                &lt;port&gt;
                     &lt;name&gt;s_axi_bid&lt;/name&gt;
                     &lt;role&gt;bid&lt;/role&gt;
                     &lt;direction&gt;Output&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
+                    &lt;width&gt;7&lt;/width&gt;
                     &lt;lowerBound&gt;0&lt;/lowerBound&gt;
                     &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
@@ -3803,19 +3786,10 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
                 &lt;/port&gt;
                 &lt;port&gt;
-                    &lt;name&gt;s_axi_buser&lt;/name&gt;
-                    &lt;role&gt;buser&lt;/role&gt;
-                    &lt;direction&gt;Output&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
-                    &lt;lowerBound&gt;0&lt;/lowerBound&gt;
-                    &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
-                    &lt;terminationValue&gt;0&lt;/terminationValue&gt;
-                &lt;/port&gt;
-                &lt;port&gt;
                     &lt;name&gt;s_axi_arid&lt;/name&gt;
                     &lt;role&gt;arid&lt;/role&gt;
                     &lt;direction&gt;Input&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
+                    &lt;width&gt;7&lt;/width&gt;
                     &lt;lowerBound&gt;0&lt;/lowerBound&gt;
                     &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
@@ -3923,7 +3897,7 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;name&gt;s_axi_rid&lt;/name&gt;
                     &lt;role&gt;rid&lt;/role&gt;
                     &lt;direction&gt;Output&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
+                    &lt;width&gt;7&lt;/width&gt;
                     &lt;lowerBound&gt;0&lt;/lowerBound&gt;
                     &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
@@ -3971,15 +3945,6 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;width&gt;1&lt;/width&gt;
                     &lt;lowerBound&gt;0&lt;/lowerBound&gt;
                     &lt;vhdlType&gt;STD_LOGIC&lt;/vhdlType&gt;
-                    &lt;terminationValue&gt;0&lt;/terminationValue&gt;
-                &lt;/port&gt;
-                &lt;port&gt;
-                    &lt;name&gt;s_axi_ruser&lt;/name&gt;
-                    &lt;role&gt;ruser&lt;/role&gt;
-                    &lt;direction&gt;Output&lt;/direction&gt;
-                    &lt;width&gt;8&lt;/width&gt;
-                    &lt;lowerBound&gt;0&lt;/lowerBound&gt;
-                    &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
                 &lt;/port&gt;
             &lt;/ports&gt;
@@ -4185,6 +4150,8 @@ Altera and sold by Altera or its authorized distributors.-->
         <altera:port_mapping altera:name="m_ace5lite_arid" altera:internal="m_ace5lite_arid"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_arlen" altera:internal="m_ace5lite_arlen"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_arlock" altera:internal="m_ace5lite_arlock"></altera:port_mapping>
+        <altera:port_mapping altera:name="m_ace5lite_armmusecsid" altera:internal="m_ace5lite_armmusecsid"></altera:port_mapping>
+        <altera:port_mapping altera:name="m_ace5lite_armmusid" altera:internal="m_ace5lite_armmusid"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_arprot" altera:internal="m_ace5lite_arprot"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_arqos" altera:internal="m_ace5lite_arqos"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_arready" altera:internal="m_ace5lite_arready"></altera:port_mapping>
@@ -4200,6 +4167,8 @@ Altera and sold by Altera or its authorized distributors.-->
         <altera:port_mapping altera:name="m_ace5lite_awid" altera:internal="m_ace5lite_awid"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_awlen" altera:internal="m_ace5lite_awlen"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_awlock" altera:internal="m_ace5lite_awlock"></altera:port_mapping>
+        <altera:port_mapping altera:name="m_ace5lite_awmmusecsid" altera:internal="m_ace5lite_awmmusecsid"></altera:port_mapping>
+        <altera:port_mapping altera:name="m_ace5lite_awmmusid" altera:internal="m_ace5lite_awmmusid"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_awprot" altera:internal="m_ace5lite_awprot"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_awqos" altera:internal="m_ace5lite_awqos"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_awready" altera:internal="m_ace5lite_awready"></altera:port_mapping>
@@ -4215,20 +4184,17 @@ Altera and sold by Altera or its authorized distributors.-->
         <altera:port_mapping altera:name="m_ace5lite_bid" altera:internal="m_ace5lite_bid"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_bready" altera:internal="m_ace5lite_bready"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_bresp" altera:internal="m_ace5lite_bresp"></altera:port_mapping>
-        <altera:port_mapping altera:name="m_ace5lite_buser" altera:internal="m_ace5lite_buser"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_bvalid" altera:internal="m_ace5lite_bvalid"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_rdata" altera:internal="m_ace5lite_rdata"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_rid" altera:internal="m_ace5lite_rid"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_rlast" altera:internal="m_ace5lite_rlast"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_rready" altera:internal="m_ace5lite_rready"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_rresp" altera:internal="m_ace5lite_rresp"></altera:port_mapping>
-        <altera:port_mapping altera:name="m_ace5lite_ruser" altera:internal="m_ace5lite_ruser"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_rvalid" altera:internal="m_ace5lite_rvalid"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_wdata" altera:internal="m_ace5lite_wdata"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_wlast" altera:internal="m_ace5lite_wlast"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_wready" altera:internal="m_ace5lite_wready"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_wstrb" altera:internal="m_ace5lite_wstrb"></altera:port_mapping>
-        <altera:port_mapping altera:name="m_ace5lite_wuser" altera:internal="m_ace5lite_wuser"></altera:port_mapping>
         <altera:port_mapping altera:name="m_ace5lite_wvalid" altera:internal="m_ace5lite_wvalid"></altera:port_mapping>
       </altera:interface_mapping>
       <altera:interface_mapping altera:name="reset" altera:internal="u_ace5lite_cache_coherency_translator.reset" altera:type="reset" altera:dir="end">
@@ -4262,20 +4228,17 @@ Altera and sold by Altera or its authorized distributors.-->
         <altera:port_mapping altera:name="s_axi_bid" altera:internal="s_axi_bid"></altera:port_mapping>
         <altera:port_mapping altera:name="s_axi_bready" altera:internal="s_axi_bready"></altera:port_mapping>
         <altera:port_mapping altera:name="s_axi_bresp" altera:internal="s_axi_bresp"></altera:port_mapping>
-        <altera:port_mapping altera:name="s_axi_buser" altera:internal="s_axi_buser"></altera:port_mapping>
         <altera:port_mapping altera:name="s_axi_bvalid" altera:internal="s_axi_bvalid"></altera:port_mapping>
         <altera:port_mapping altera:name="s_axi_rdata" altera:internal="s_axi_rdata"></altera:port_mapping>
         <altera:port_mapping altera:name="s_axi_rid" altera:internal="s_axi_rid"></altera:port_mapping>
         <altera:port_mapping altera:name="s_axi_rlast" altera:internal="s_axi_rlast"></altera:port_mapping>
         <altera:port_mapping altera:name="s_axi_rready" altera:internal="s_axi_rready"></altera:port_mapping>
         <altera:port_mapping altera:name="s_axi_rresp" altera:internal="s_axi_rresp"></altera:port_mapping>
-        <altera:port_mapping altera:name="s_axi_ruser" altera:internal="s_axi_ruser"></altera:port_mapping>
         <altera:port_mapping altera:name="s_axi_rvalid" altera:internal="s_axi_rvalid"></altera:port_mapping>
         <altera:port_mapping altera:name="s_axi_wdata" altera:internal="s_axi_wdata"></altera:port_mapping>
         <altera:port_mapping altera:name="s_axi_wlast" altera:internal="s_axi_wlast"></altera:port_mapping>
         <altera:port_mapping altera:name="s_axi_wready" altera:internal="s_axi_wready"></altera:port_mapping>
         <altera:port_mapping altera:name="s_axi_wstrb" altera:internal="s_axi_wstrb"></altera:port_mapping>
-        <altera:port_mapping altera:name="s_axi_wuser" altera:internal="s_axi_wuser"></altera:port_mapping>
         <altera:port_mapping altera:name="s_axi_wvalid" altera:internal="s_axi_wvalid"></altera:port_mapping>
       </altera:interface_mapping>
     </altera:altera_interface_boundary>

@@ -21,10 +21,10 @@ Firmware for Agilex 27.
 
 ## Prerequisite
 
-Git must be able to clone these public Altera repositories:
+Git must be able to clone these Altera innersource repositories:
 
-- [`altera-fpga/freertos-socfpga`](https://github.com/altera-fpga/freertos-socfpga) (commit `83889e74`)
-- [`altera-fpga/arm-trusted-firmware`](https://github.com/altera-fpga/arm-trusted-firmware) (`socfpga_v2.15.1`, commit `5d8f68d`)
+- `os.rtos.socfpga.freertos` (`feat/km-simics`, commit `83889e74`)
+- `applications.fpga.soc.arm-trusted-firmware-dev` (`socfpga_v2.15.1`, commit `5d8f68d`)
 
 `build.sh` downloads the Arm GNU toolchain (AArch64 ELF, 14.3) on the first
 run. Simics with the `agilex27-universal` target is required to run the image.

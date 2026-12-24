@@ -23,8 +23,9 @@
 // that interface has none. The soc2noc / lw_soc2noc interfaces exported by the
 // HPS sim model carry a clock plus the AXI channels and nothing else.
 //
-// That leaves the FPGA-side bridge reset outputs of the HPS IP,
-// hps2fpga_resetn and lwhps2fpga_resetn.
+// That leaves the FPGA-side bridge reset inputs of the HPS IP,
+// hps2fpga_bridge_resetn and lwhps2fpga_bridge_resetn (driven from
+// system_reset_n in baseline_top).
 //
 // The bridge resets are released in the fabric clock domain, while the BFMs are
 // clocked by the generated clocks above. Driving a reset from one clock domain
@@ -59,8 +60,8 @@ module bridges_clk_rst #(
     // interface its traffic reaches. Both bridge resets are driven from the same
     // system reset in this design, so the sources are the same signal today;
     // keeping them apart means the code stays right if that ever changes.
-    wire h2f_src_rstn = (`bridges_clk_rst_hps_ip.hps2fpga_resetn_reset_n === 1'b1);
-    wire lwh2f_src_rstn = (`bridges_clk_rst_hps_ip.lwhps2fpga_resetn_reset_n === 1'b1);
+    wire h2f_src_rstn = (`bridges_clk_rst_hps_ip.hps2fpga_bridge_resetn_reset_n === 1'b1);
+    wire lwh2f_src_rstn = (`bridges_clk_rst_hps_ip.lwhps2fpga_bridge_resetn_reset_n === 1'b1);
 
     // Start asserted. A source that is already low at time 0 never produces a
     // negedge, so without the initial value the synchroniser would hold X for

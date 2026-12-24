@@ -14,14 +14,14 @@ Altera and sold by Altera or its authorized distributors.-->
   <ipxact:vendor>Altera</ipxact:vendor>
   <ipxact:library>shell_subsys_u_mem_ss</ipxact:library>
   <ipxact:name>u_mem_ss</ipxact:name>
-  <ipxact:version>1.0.0</ipxact:version>
+  <ipxact:version>2.0.0</ipxact:version>
   <ipxact:busInterfaces>
     <ipxact:busInterface>
       <ipxact:name>emif_ddr5_0_hsio0_irq_a</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -55,10 +55,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>emif_ddr5_0_hsio0_irq_b</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -92,10 +92,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>emif_ddr5_0_mem_ch0</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -169,10 +169,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>emif_ddr5_0_mem_ck_ch0</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -214,10 +214,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>emif_ddr5_0_mem_reset_n</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -251,10 +251,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>emif_ddr5_0_mem_ref_clk</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="clock" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="clock" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="clock" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="clock" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -288,10 +288,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>app0_emif_ddr5_0_ch0_mnoc</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -343,10 +343,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>sb_emif_ddr5_0_ssm0_rnoc</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -398,10 +398,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>hps_bridge_0_i_aclk</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="clock" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="clock" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="clock" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="clock" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -435,10 +435,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>hps_bridge_0_s_axi4</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="axi4" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="axi4" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="axi4" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="axi4" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -941,10 +941,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>hps_bridge_1_i_aclk</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="clock" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="clock" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="clock" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="clock" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -978,10 +978,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>hps_bridge_1_s_axi4</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="axi4" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="axi4" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="axi4" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="axi4" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -1548,7 +1548,7 @@ Altera and sold by Altera or its authorized distributors.-->
           <ipxact:vectors>
             <ipxact:vector>
               <ipxact:left>0</ipxact:left>
-              <ipxact:right>13</ipxact:right>
+              <ipxact:right>12</ipxact:right>
             </ipxact:vector>
           </ipxact:vectors>
           <ipxact:wireTypeDefs>
@@ -3047,7 +3047,7 @@ Altera and sold by Altera or its authorized distributors.-->
       <ipxact:vendor>Altera</ipxact:vendor>
       <ipxact:library>shell_subsys_u_mem_ss</ipxact:library>
       <ipxact:name>mem_ss_km</ipxact:name>
-      <ipxact:version>1.0.0</ipxact:version>
+      <ipxact:version>2.0.0</ipxact:version>
     </altera:entity_info>
     <altera:altera_module_parameters>
       <ipxact:parameters>
@@ -3069,7 +3069,7 @@ Altera and sold by Altera or its authorized distributors.-->
         <ipxact:parameter parameterId="SYSINFO_DEVICE" type="string">
           <ipxact:name>SYSINFO_DEVICE</ipxact:name>
           <ipxact:displayName>SYSINFO_DEVICE</ipxact:displayName>
-          <ipxact:value>A27_WHITEBOARD_PART</ipxact:value>
+          <ipxact:value>A27F031BN24AEFXR0</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="SYSINFO_DEVICE_FAMILY" type="string">
           <ipxact:name>SYSINFO_DEVICE_FAMILY</ipxact:name>
@@ -3079,17 +3079,17 @@ Altera and sold by Altera or its authorized distributors.-->
         <ipxact:parameter parameterId="SYSINFO_DEVICE_SPEEDGRADE" type="string">
           <ipxact:name>SYSINFO_DEVICE_SPEEDGRADE</ipxact:name>
           <ipxact:displayName>SYSINFO_DEVICE_SPEEDGRADE</ipxact:displayName>
-          <ipxact:value>2</ipxact:value>
+          <ipxact:value>FLEXIBLE</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="SYSINFO_DEVICE_DIE_REVISIONS" type="string">
           <ipxact:name>SYSINFO_DEVICE_DIE_REVISIONS</ipxact:name>
           <ipxact:displayName>SYSINFO_DEVICE_DIE_REVISIONS</ipxact:displayName>
-          <ipxact:value></ipxact:value>
+          <ipxact:value>MAIN_KM8_REVA</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="SYSINFO_DEVICE_FAMILY_VARIANT" type="string">
           <ipxact:name>SYSINFO_DEVICE_FAMILY_VARIANT</ipxact:name>
           <ipxact:displayName>SYSINFO_DEVICE_FAMILY_VARIANT</ipxact:displayName>
-          <ipxact:value>GX</ipxact:value>
+          <ipxact:value>F-Series with HPS only</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="SYSINFO_DEVICE_GROUP" type="string">
           <ipxact:name>SYSINFO_DEVICE_GROUP</ipxact:name>
@@ -3099,27 +3099,22 @@ Altera and sold by Altera or its authorized distributors.-->
         <ipxact:parameter parameterId="SYSINFO_DEVICE_TEMPERATURE_GRADE" type="string">
           <ipxact:name>SYSINFO_DEVICE_TEMPERATURE_GRADE</ipxact:name>
           <ipxact:displayName>SYSINFO_DEVICE_TEMPERATURE_GRADE</ipxact:displayName>
-          <ipxact:value>INDUSTRIAL</ipxact:value>
+          <ipxact:value>EXTENDED</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="SYSINFO_DEVICE_POWER_MODEL" type="string">
           <ipxact:name>SYSINFO_DEVICE_POWER_MODEL</ipxact:name>
           <ipxact:displayName>SYSINFO_DEVICE_POWER_MODEL</ipxact:displayName>
-          <ipxact:value>LOW</ipxact:value>
+          <ipxact:value>EXTREME_LOW_POWER</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="SYSINFO_SUPPORTS_VID" type="string">
           <ipxact:name>SYSINFO_SUPPORTS_VID</ipxact:name>
           <ipxact:displayName>SYSINFO_SUPPORTS_VID</ipxact:displayName>
-          <ipxact:value>0</ipxact:value>
+          <ipxact:value>1</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="SYSINFO_DEVICE_IOBANK_REVISION" type="string">
           <ipxact:name>SYSINFO_DEVICE_IOBANK_REVISION</ipxact:name>
           <ipxact:displayName>SYSINFO_DEVICE_IOBANK_REVISION</ipxact:displayName>
-          <ipxact:value></ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="RUN_COMPOSE" type="bit">
-          <ipxact:name>RUN_COMPOSE</ipxact:name>
-          <ipxact:displayName>Generate IPs within Subsystem</ipxact:displayName>
-          <ipxact:value>true</ipxact:value>
+          <ipxact:value>HSIO91</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="COLLAPSE_HBM_CHANNELS" type="bit">
           <ipxact:name>COLLAPSE_HBM_CHANNELS</ipxact:name>
@@ -3671,6 +3666,11 @@ Altera and sold by Altera or its authorized distributors.-->
           <ipxact:displayName>Main NoC Target Stacking Effort Level</ipxact:displayName>
           <ipxact:value>NORMAL</ipxact:value>
         </ipxact:parameter>
+        <ipxact:parameter parameterId="EX_DESIGN_FABRIC_EP_RAM_SIZE" type="string">
+          <ipxact:name>EX_DESIGN_FABRIC_EP_RAM_SIZE</ipxact:name>
+          <ipxact:displayName>RAM Size</ipxact:displayName>
+          <ipxact:value>128KB</ipxact:value>
+        </ipxact:parameter>
         <ipxact:parameter parameterId="EX_DESIGN_HDL_FORMAT" type="string">
           <ipxact:name>EX_DESIGN_HDL_FORMAT</ipxact:name>
           <ipxact:displayName>HDL format</ipxact:displayName>
@@ -3731,6 +3731,11 @@ Altera and sold by Altera or its authorized distributors.-->
           <ipxact:displayName>Host interface</ipxact:displayName>
           <ipxact:value>DISABLED</ipxact:value>
         </ipxact:parameter>
+        <ipxact:parameter parameterId="EX_DESIGN_HYDRA_TG_PROGRAM" type="string">
+          <ipxact:name>EX_DESIGN_HYDRA_TG_PROGRAM</ipxact:name>
+          <ipxact:displayName>Traffic Generator Program</ipxact:displayName>
+          <ipxact:value>MEDIUM</ipxact:value>
+        </ipxact:parameter>
         <ipxact:parameter parameterId="EX_DESIGN_PATTERN_OVERWRITE" type="string">
           <ipxact:name>EX_DESIGN_PATTERN_OVERWRITE</ipxact:name>
           <ipxact:displayName>EX_DESIGN_PATTERN_OVERWRITE</ipxact:displayName>
@@ -3740,11 +3745,6 @@ Altera and sold by Altera or its authorized distributors.-->
           <ipxact:name>EX_DESIGN_PMON_EN</ipxact:name>
           <ipxact:displayName>Enable performance monitors</ipxact:displayName>
           <ipxact:value>false</ipxact:value>
-        </ipxact:parameter>
-        <ipxact:parameter parameterId="EX_DESIGN_HYDRA_TG_PROGRAM" type="string">
-          <ipxact:name>EX_DESIGN_HYDRA_TG_PROGRAM</ipxact:name>
-          <ipxact:displayName>Traffic Generator Program</ipxact:displayName>
-          <ipxact:value>MEDIUM</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="DIAG_EXTRA_PARAMETERS" type="string">
           <ipxact:name>DIAG_EXTRA_PARAMETERS</ipxact:name>
@@ -3768,7 +3768,7 @@ Altera and sold by Altera or its authorized distributors.-->
         <ipxact:parameter parameterId="device" type="string">
           <ipxact:name>device</ipxact:name>
           <ipxact:displayName>Device</ipxact:displayName>
-          <ipxact:value>A27_WHITEBOARD_PART</ipxact:value>
+          <ipxact:value>A27F031BN24AEFXR0</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="deviceFamily" type="string">
           <ipxact:name>deviceFamily</ipxact:name>
@@ -3778,7 +3778,7 @@ Altera and sold by Altera or its authorized distributors.-->
         <ipxact:parameter parameterId="deviceSpeedGrade" type="string">
           <ipxact:name>deviceSpeedGrade</ipxact:name>
           <ipxact:displayName>Device Speed Grade</ipxact:displayName>
-          <ipxact:value>2</ipxact:value>
+          <ipxact:value>1</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="generationId" type="int">
           <ipxact:name>generationId</ipxact:name>
@@ -3903,7 +3903,7 @@ Altera and sold by Altera or its authorized distributors.-->
                     &lt;name&gt;emif_ddr5_0_mem_ch0_ca&lt;/name&gt;
                     &lt;role&gt;mem_ca&lt;/role&gt;
                     &lt;direction&gt;Output&lt;/direction&gt;
-                    &lt;width&gt;14&lt;/width&gt;
+                    &lt;width&gt;13&lt;/width&gt;
                     &lt;lowerBound&gt;0&lt;/lowerBound&gt;
                     &lt;vhdlType&gt;STD_LOGIC_VECTOR&lt;/vhdlType&gt;
                     &lt;terminationValue&gt;0&lt;/terminationValue&gt;
@@ -5309,7 +5309,7 @@ Altera and sold by Altera or its authorized distributors.-->
                 &lt;moduleInfo&gt;
                     &lt;name&gt;hps_bridge_0&lt;/name&gt;
                     &lt;kind&gt;km_periph_mnoc_init_256&lt;/kind&gt;
-                    &lt;version&gt;1.0.0&lt;/version&gt;
+                    &lt;version&gt;2.0.0&lt;/version&gt;
                     &lt;path&gt;hps_bridge_0&lt;/path&gt;
                     &lt;assignments/&gt;
                     &lt;irqReceiverNames/&gt;
@@ -5334,7 +5334,7 @@ Altera and sold by Altera or its authorized distributors.-->
                 &lt;moduleInfo&gt;
                     &lt;name&gt;hps_bridge_1&lt;/name&gt;
                     &lt;kind&gt;km_periph_mnoc_init_256&lt;/kind&gt;
-                    &lt;version&gt;1.0.0&lt;/version&gt;
+                    &lt;version&gt;2.0.0&lt;/version&gt;
                     &lt;path&gt;hps_bridge_1&lt;/path&gt;
                     &lt;assignments/&gt;
                     &lt;irqReceiverNames/&gt;
@@ -5370,7 +5370,6 @@ Altera and sold by Altera or its authorized distributors.-->
       </altera:interface_mapping>
       <altera:interface_mapping altera:name="app0_mem0ch0_mnoc" altera:internal="u_mem_ss.app0_mem0ch0_mnoc"></altera:interface_mapping>
       <altera:interface_mapping altera:name="app0_mem0ssm0_rnoc_n0" altera:internal="u_mem_ss.app0_mem0ssm0_rnoc_n0"></altera:interface_mapping>
-      <altera:interface_mapping altera:name="app1_emif_ddr5_0_ch0_mnoc" altera:internal="u_mem_ss.app1_emif_ddr5_0_ch0_mnoc"></altera:interface_mapping>
       <altera:interface_mapping altera:name="app1_mem0ch0_mnoc" altera:internal="u_mem_ss.app1_mem0ch0_mnoc"></altera:interface_mapping>
       <altera:interface_mapping altera:name="app1_mem0ssm0_rnoc_n0" altera:internal="u_mem_ss.app1_mem0ssm0_rnoc_n0"></altera:interface_mapping>
       <altera:interface_mapping altera:name="app2_mem0ch0_mnoc" altera:internal="u_mem_ss.app2_mem0ch0_mnoc"></altera:interface_mapping>
@@ -5516,7 +5515,7 @@ Altera and sold by Altera or its authorized distributors.-->
       <altera:interface_mapping altera:name="sb_mem0ssm0_rnoc" altera:internal="u_mem_ss.sb_mem0ssm0_rnoc"></altera:interface_mapping>
     </altera:altera_interface_boundary>
     <altera:altera_ecc_parameter_mappings altera:parentModule="">
-      <altera:altera_ecc_module_parameters_mapping altera:subModule="emif_ddr5_0">
+      <altera:altera_ecc_module_parameters_mapping altera:subModule="emif_ddr5_0" altera:version="2.0.0" altera:kind="emif_hsio91_ddr5comp">
         <altera:altera_ecc_parameter altera:parameterName="MEM_TRRD_L_CYC" altera:parameterValue="14.0"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="MEM_DIE_DENSITY_GBITS" altera:parameterValue="8"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="MEM_RD_PREAMBLE_MODE" altera:parameterValue="2.0"></altera:altera_ecc_parameter>
@@ -5587,7 +5586,7 @@ Altera and sold by Altera or its authorized distributors.-->
         <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_CS_IO_STD_TYPE" altera:parameterValue="PODHS"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="MEM_ODT_CA_X_CS" altera:parameterValue="6"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="MEM_TRFCSB_DLR_NS" altera:parameterValue="39.0"></altera:altera_ecc_parameter>
-        <altera:altera_ecc_parameter altera:parameterName="MEM_IS_1N_MODE" altera:parameterValue="0"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="MEM_IS_1N_MODE" altera:parameterValue="1"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="MEM_TREFI1_NS" altera:parameterValue="3900.0"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_R_S_AC_OUTPUT_OHM" altera:parameterValue="SERIES_34_OHM_CAL"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="MEM_OPERATING_SPEEDBIN" altera:parameterValue="5600AN"></altera:altera_ecc_parameter>
@@ -5627,8 +5626,8 @@ Altera and sold by Altera or its authorized distributors.-->
         <altera:altera_ecc_parameter altera:parameterName="PHY_DFE_X_TAP_1" altera:parameterValue="p1"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="MEM_TREFPDEN_CYC" altera:parameterValue="2.0"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="PHY_DFE_X_TAP_2" altera:parameterValue="n1"></altera:altera_ecc_parameter>
-        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_REFCLK_IO_STD_TYPE" altera:parameterValue="TRUE_DIFF"></altera:altera_ecc_parameter>
-        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_R_T_REFCLK_INPUT_OHM" altera:parameterValue="RT_DIFF"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_REFCLK_IO_STD_TYPE" altera:parameterValue="DF_POD"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_R_T_REFCLK_INPUT_OHM" altera:parameterValue="RT_OFF"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="PHY_DFE_X_TAP_3" altera:parameterValue="0"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="PHY_DFE_X_TAP_4" altera:parameterValue="0"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="MEM_DFE_X_TAP_1" altera:parameterValue="n9"></altera:altera_ecc_parameter>
@@ -5640,8 +5639,10 @@ Altera and sold by Altera or its authorized distributors.-->
         <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_R_T_GPIO_INPUT_OHM" altera:parameterValue="RT_OFF"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="MEM_TZQLAT_NS" altera:parameterValue="30.0"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="MEM_ODT_DQ_X_NON_TGT_RD" altera:parameterValue="off"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="EX_DESIGN_CAL_DONE_SOURCE" altera:parameterValue="AXIL_DRIVER"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="PHY_TERM_X_RST_IO_STD_TYPE" altera:parameterValue="LVCMOS"></altera:altera_ecc_parameter>
       </altera:altera_ecc_module_parameters_mapping>
-      <altera:altera_ecc_module_parameters_mapping altera:subModule="emif_ddr5_0_ch0_bridge">
+      <altera:altera_ecc_module_parameters_mapping altera:subModule="emif_ddr5_0_ch0_bridge" altera:version="2.0.0" altera:kind="km_periph_mnoc_tgt_256">
         <altera:altera_ecc_parameter altera:parameterName="HSIO_CHANNEL" altera:parameterValue="0"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="INBOUND_RANGE_EN" altera:parameterValue="0,0,0,0,0,0,0,0"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="INBOUND_SAI_RANGE7_RWMASK" altera:parameterValue="NONE,NONE,NONE,NONE,NONE,NONE,NONE,NONE"></altera:altera_ecc_parameter>
@@ -5660,12 +5661,14 @@ Altera and sold by Altera or its authorized distributors.-->
         <altera:altera_ecc_parameter altera:parameterName="SAI_RESPONSE_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="INBOUND_RANGE_MASK" altera:parameterValue="GB1,GB1,GB1,GB1,GB1,GB1,GB1,GB1"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="INBOUND_SAI" altera:parameterValue="255,255,255,255,255,255,255,255"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="TGT_DFD_LPBCK_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
       </altera:altera_ecc_module_parameters_mapping>
-      <altera:altera_ecc_module_parameters_mapping altera:subModule="emif_ddr5_0_ssm0_bridge">
+      <altera:altera_ecc_module_parameters_mapping altera:subModule="emif_ddr5_0_ssm0_bridge" altera:version="2.0.0" altera:kind="km_periph_rnoc_tgt">
         <altera:altera_ecc_parameter altera:parameterName="PERIPH_CLK_FREQ_MHZ" altera:parameterValue="500.0"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="NOC_INTF" altera:parameterValue="ABSTRACT"></altera:altera_ecc_parameter>
+        <altera:altera_ecc_parameter altera:parameterName="TGT_DFD_LPBCK_EN" altera:parameterValue="false"></altera:altera_ecc_parameter>
       </altera:altera_ecc_module_parameters_mapping>
-      <altera:altera_ecc_module_parameters_mapping altera:subModule="hps_bridge_0">
+      <altera:altera_ecc_module_parameters_mapping altera:subModule="hps_bridge_0" altera:version="2.0.0" altera:kind="km_periph_mnoc_init_256">
         <altera:altera_ecc_parameter altera:parameterName="AT_RULE_TYPE" altera:parameterValue="SINGLE_TARGET,SINGLE_TARGET,SINGLE_TARGET,SINGLE_TARGET,SINGLE_TARGET,SINGLE_TARGET,SINGLE_TARGET,SINGLE_TARGET"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="AT_RULE_EN" altera:parameterValue="1,0,0,0,0,0,0,0"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="AT_RULE7_0_TGT_NAME" altera:parameterValue=""></altera:altera_ecc_parameter>
@@ -5804,7 +5807,7 @@ Altera and sold by Altera or its authorized distributors.-->
         <altera:altera_ecc_parameter altera:parameterName="AT_RULE4_4_TGT_SIZE" altera:parameterValue="8796093022208"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="AT_RULE5_5_TGT_NAME" altera:parameterValue=""></altera:altera_ecc_parameter>
       </altera:altera_ecc_module_parameters_mapping>
-      <altera:altera_ecc_module_parameters_mapping altera:subModule="hps_bridge_1">
+      <altera:altera_ecc_module_parameters_mapping altera:subModule="hps_bridge_1" altera:version="2.0.0" altera:kind="km_periph_mnoc_init_256">
         <altera:altera_ecc_parameter altera:parameterName="AT_RULE_TYPE" altera:parameterValue="SINGLE_TARGET,SINGLE_TARGET,SINGLE_TARGET,SINGLE_TARGET,SINGLE_TARGET,SINGLE_TARGET,SINGLE_TARGET,SINGLE_TARGET"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="AT_RULE_EN" altera:parameterValue="1,0,0,0,0,0,0,0"></altera:altera_ecc_parameter>
         <altera:altera_ecc_parameter altera:parameterName="AT_RULE7_0_TGT_NAME" altera:parameterValue=""></altera:altera_ecc_parameter>
@@ -5946,34 +5949,34 @@ Altera and sold by Altera or its authorized distributors.-->
     </altera:altera_ecc_parameter_mappings>
     <ipxact:components>
       <ipxact:component>
-        <ipxact:vendor>Intel Corporation</ipxact:vendor>
+        <ipxact:vendor>Altera Corporation</ipxact:vendor>
         <ipxact:library>addressAndMemoryMap</ipxact:library>
         <ipxact:name>addressAndMemoryMap</ipxact:name>
         <ipxact:version>1.0</ipxact:version>
         <ipxact:busInterfaces>
           <ipxact:busInterface>
             <ipxact:name>emif_ddr5_0.s0_axi4</ipxact:name>
-            <ipxact:busType vendor="intel" library="intel" name="axi4" version="26.3"></ipxact:busType>
+            <ipxact:busType vendor="altera" library="altera" name="axi4" version="27.1"></ipxact:busType>
             <ipxact:slave></ipxact:slave>
           </ipxact:busInterface>
           <ipxact:busInterface>
             <ipxact:name>emif_ddr5_0.s0_axi4lite</ipxact:name>
-            <ipxact:busType vendor="intel" library="intel" name="axi4lite" version="26.3"></ipxact:busType>
+            <ipxact:busType vendor="altera" library="altera" name="axi4lite" version="27.1"></ipxact:busType>
             <ipxact:slave></ipxact:slave>
           </ipxact:busInterface>
           <ipxact:busInterface>
             <ipxact:name>hps_bridge_0.s_axi4</ipxact:name>
-            <ipxact:busType vendor="intel" library="intel" name="axi4" version="26.3"></ipxact:busType>
+            <ipxact:busType vendor="altera" library="altera" name="axi4" version="27.1"></ipxact:busType>
             <ipxact:slave></ipxact:slave>
           </ipxact:busInterface>
           <ipxact:busInterface>
             <ipxact:name>hps_bridge_1.s_axi4</ipxact:name>
-            <ipxact:busType vendor="intel" library="intel" name="axi4" version="26.3"></ipxact:busType>
+            <ipxact:busType vendor="altera" library="altera" name="axi4" version="27.1"></ipxact:busType>
             <ipxact:slave></ipxact:slave>
           </ipxact:busInterface>
           <ipxact:busInterface>
             <ipxact:name>emif_ddr5_0_ch0_bridge.m_axi4</ipxact:name>
-            <ipxact:busType vendor="intel" library="intel" name="axi4" version="26.3"></ipxact:busType>
+            <ipxact:busType vendor="altera" library="altera" name="axi4" version="27.1"></ipxact:busType>
             <ipxact:master>
               <ipxact:addressSpaceRef addressSpaceRef="emif_ddr5_0_ch0_bridge.m_axi4">
                 <ipxact:baseAddress>0x0000_0000_0000_0000</ipxact:baseAddress>
@@ -5982,7 +5985,7 @@ Altera and sold by Altera or its authorized distributors.-->
           </ipxact:busInterface>
           <ipxact:busInterface>
             <ipxact:name>emif_ddr5_0_ssm0_bridge.m_axi4l</ipxact:name>
-            <ipxact:busType vendor="intel" library="intel" name="axi4lite" version="26.3"></ipxact:busType>
+            <ipxact:busType vendor="altera" library="altera" name="axi4lite" version="27.1"></ipxact:busType>
             <ipxact:master>
               <ipxact:addressSpaceRef addressSpaceRef="emif_ddr5_0_ssm0_bridge.m_axi4l">
                 <ipxact:baseAddress>0x0000_0000</ipxact:baseAddress>

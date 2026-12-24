@@ -11,3 +11,4 @@ for Baseline System Example Design context.
 | Design | Description |
 |--------|-------------|
 | [baseline-a520](baseline-a520/README.md) | Baseline-A520 design for the Agilex 27 Development Kit with HPS Enablement Expansion Board; boots from Arm Cortex-A520 core 0 |
+| [ddrless](ddrless/README.md) | DDR-less design; only uses On-Chip memory (OCRAM) with no external memory interface (FPGA Design Only) |

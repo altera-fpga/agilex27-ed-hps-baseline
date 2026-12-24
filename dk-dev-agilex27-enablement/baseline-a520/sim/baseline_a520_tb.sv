@@ -3,22 +3,32 @@
 `default_nettype none
 
 // import libraries
-import altera_axi_bfm_pkg::*;
-import host_memory_class_pkg::*;
+import soc_hps_altera_axi_bfm_pkg::*;
+import soc_hps_host_memory_class_pkg::*;
+import soc_hps_ace5_lite_memory_class_pkg::*;
 
 // import packages
 import hps_h2f_pkg::*;
 import hps_h2f_lw_pkg::*;
 
-// Define helpers for hierarchical access into the DUT / TB-owned BFMs.
-`define h2f_bfm_m u_bfms.testbench_h2f_bfm
-`define lwh2f_bfm_m u_bfms.testbench_lwh2f_bfm
-// Agilex 27 HPS sim model has no f2sdram_bfm_gen / f2soc_bfm_gen subordinate
-// BFMs (those exist only on Agilex 5 MPFE). Monitor the HPS-exported
-// fpga2hpsmem ACE5-Lite (f2soc) ports and the fabric F2SDRAM NoC initiator.
+// Both managers are the ones inside the HPS shells. The generated HPS IP must
+// have SOC_NOC_INIT_GAP = 1 and LW_SOC_NOC_INIT_GAP = 1; those build
+// noc_transaction_gap and lw_transaction_gap.
 `define hps_ip dut.u_baseline_top.u_shell_subsys.u_agilex27_hps.u_agilex27_hps
+`define h2f_noc_shell `hps_ip.hps_720_520_component.soc_noc_gen.soc_noc_inst.sf_rtl_inst
+`define lwh2f_noc_shell `hps_ip.hps_720_520_component.lw_soc_noc_gen.lw_soc_noc_inst.sf_rtl_inst
+`define h2f_bfm_m `h2f_noc_shell.noc_transaction_gap.altera_axi4_mm_manager_soc2noc
+`define lwh2f_bfm_m `lwh2f_noc_shell.lw_transaction_gap.altera_axi4lite_mm_manager_lw_soc2noc
+// Same shell path as the managers. +define+QUARTUS_SIMICS leaves these
+// subordinates up and skips their built-in response threads; this TB runs them.
+`define f2soc_shell `hps_ip.hps_720_520_component.ccu_gen.ccu_inst.sf_rtl_inst
+`define f2soc_bfm_s `f2soc_shell.altera_ace5lite_mm_subordinate_if_f2soc
+`define lwf2h_bfm_s `lwh2f_noc_shell.altera_axi4lite_mm_subordinate_lw_noc2soc
+// Monitor the HPS-exported fpga2hps ACE5-Lite (f2soc) ports and the fabric
+// F2SDRAM NoC initiator.
 `define f2h_mon `hps_ip
 `define f2sdram_mon dut.u_baseline_top.u_fabric_subsys.u_ff_mnoc_init
+`define lwf2h_mon dut.u_baseline_top.u_fabric_subsys.u_lwfpga2hps_bridge
 
 module testbench ();
 
@@ -28,6 +38,7 @@ module testbench ();
 
     // Clock and reset
     wire fpga_clk_100_clk;
+    bit hps_ext_100m_clk;
     bit reset_done;
 
     // DUT signals
@@ -41,11 +52,14 @@ module testbench ();
     bit lwh2f_pass = 1;
     bit f2sdram_pass = 1;
     bit f2h_pass = 1;
+    bit lwf2h_pass = 1;
     bit test_pass = 1;
     int f2h_txn_count = 0;
     int f2h_r_count = 0;
     int f2sdram_txn_count = 0;
     int f2sdram_r_count = 0;
+    int lwf2h_txn_count = 0;
+    int lwf2h_r_count = 0;
     logic [255:0] f2h_rd_data[2];
     // hps2fpga test flag
     // Odd transfers = full-width; even transfers = narrow.
@@ -115,6 +129,13 @@ module testbench ();
         string formattedMsg = $sformatf("[%0t] %s", $time, msg);
         f2h_messageQueue.push_back(formattedMsg);
     endtask
+
+    // LWF2H
+    string lwf2h_messageQueue[$];
+    task automatic lwf2h_storeMessage(input string msg);
+        string formattedMsg = $sformatf("[%0t] %s", $time, msg);
+        lwf2h_messageQueue.push_back(formattedMsg);
+    endtask
     //==================================================================================================
     // DUT
     //==================================================================================================
@@ -137,59 +158,68 @@ module testbench ();
         .emif_ddr5_0_mem_ref_clk_clk        (1'b0),
 
         // HPS IO60 Peripherals
-        .hps_io_spim0_spim0_ss1_n            (1'b1),
-        .hps_io_spim0_spim0_clk              (1'b0),
-        .hps_io_spim0_spim0_mosi             (1'b0),
-        .hps_io_spim0_spim0_miso             (),
-        .hps_io_spim0_spim0_ss0_n            (1'b1),
-        .hps_io_ospi_ospi_data0              (),
-        .hps_io_ospi_ospi_data1              (),
-        .hps_io_ospi_ospi_clk                (1'b0),
-        .hps_io_ospi_ospi_write_protect      (1'b0),
-        .hps_io_ospi_ospi_data2              (),
-        .hps_io_ospi_ospi_data3              (),
-        .hps_io_ospi_ospi_cs_n               (1'b1),
-        .hps_io_ospi_ospi_data4              (),
-        .hps_io_ospi_ospi_data5              (),
-        .hps_io_ospi_ospi_data6              (),
-        .hps_io_ospi_ospi_data7              (),
-        .hps_io_ospi_ospi_cs1_n              (1'b1),
-        .hps_io_ospi_ospi_reset1_n           (1'b1),
-        .hps_io_ospi_ospi_reset_n            (1'b1),
-        .hps_io_ospi_ospi_data_strobe        (),
-        .hps_io_uart0_uart0_cts_n            (),
-        .hps_io_uart0_uart0_rts_n            (1'b1),
-        .hps_io_uart0_uart0_tx               (1'b1),
-        .hps_io_uart0_uart0_rx               (),
-        .hps_io_sdemmc0_sdemmc0_data0        (),
-        .hps_io_sdemmc0_sdemmc0_data1        (),
-        .hps_io_sdemmc0_sdemmc0_clk          (1'b0),
-        .hps_io_sdemmc0_sdemmc0_write_protect(),
-        .hps_io_sdemmc0_sdemmc0_data2        (),
-        .hps_io_sdemmc0_sdemmc0_data3        (),
-        .hps_io_sdemmc0_sdemmc0_cmd          (),
-        .hps_io_sdemmc0_sdemmc0_data4        (),
-        .hps_io_sdemmc0_sdemmc0_data5        (),
-        .hps_io_sdemmc0_sdemmc0_data6        (),
-        .hps_io_sdemmc0_sdemmc0_data7        (),
-        .hps_io_sdemmc0_sdemmc0_pu_pd_data2  (1'b0),
-        .hps_io_sdemmc0_sdemmc0_pwr_ena      (1'b0),
-        .hps_io_sdemmc0_sdemmc0_data_strobe  (),
-        .hps_io_sdemmc0_sdemmc0_card_detect  (),
-        .hps_io_i2c0_i2c0_smbalert_n         (),
-        .hps_io_i2c0_i2c0_sda                (),
-        .hps_io_i2c0_i2c0_scl                (),
-        .hps_io_i3c0_i3c0_sda                (),
-        .hps_io_i3c0_i3c0_scl                (),
-        .hps_io_i3c0_i3c0_sda_pullup_en      (1'b0),
-        .hps_io_usb31phy_usb31phy_vbus_ctrl  (1'b0),
-        .hps_io_usb31phy_usb31phy_usb31_id   (),
-        .hps_io_usb31phy_usb31phy_vbus_det   (),
-        .hps_io_usb31phy_usb31phy_over_curr  (),
-        .hps_io_usb31phy_usb31phy_usb2_rst_n (1'b1),
-        .hps_io_i2c1_i2c1_smbalert_n         (),
-        .hps_io_i2c1_i2c1_sda                (),
-        .hps_io_i2c1_i2c1_scl                (),
+        .hps_io_emac0_emac0_pps0            (1'b0),
+        .hps_io_emac0_emac0_ppstrig0        (),
+        .hps_io_emac0_emac0_tx_clk          (1'b0),
+        .hps_io_emac0_emac0_tx_ctl          (1'b0),
+        .hps_io_emac0_emac0_rx_clk          (),
+        .hps_io_emac0_emac0_rx_ctl          (),
+        .hps_io_emac0_emac0_txd0            (1'b0),
+        .hps_io_emac0_emac0_txd1            (1'b0),
+        .hps_io_emac0_emac0_rxd0            (),
+        .hps_io_emac0_emac0_rxd1            (),
+        .hps_io_emac0_emac0_txd2            (1'b0),
+        .hps_io_emac0_emac0_txd3            (1'b0),
+        .hps_io_emac0_emac0_rxd2            (),
+        .hps_io_emac0_emac0_rxd3            (),
+        .hps_io_gpioh1_gpioh1_io4           (),
+        .hps_io_gpioh1_gpioh1_io14          (),
+        .hps_io_gpioh1_gpioh1_io15          (),
+        .hps_io_gpioh1_gpioh1_io16          (),
+        .hps_io_gpioh1_gpioh1_io17          (),
+        .hps_io_gpioh1_gpioh1_io20          (),
+        .hps_io_i2c1_i2c1_sda               (),
+        .hps_io_i2c1_i2c1_scl               (),
+        .hps_io_i3c1_i3c1_sda               (),
+        .hps_io_i3c1_i3c1_scl               (),
+        .hps_io_i3c1_i3c1_sda_pullup_en     (1'b0),
+        .hps_io_jtag_jtag_tck               (),
+        .hps_io_jtag_jtag_tms               (),
+        .hps_io_jtag_jtag_tdo               (1'b0),
+        .hps_io_jtag_jtag_tdi               (),
+        .hps_io_mdio0_mdio0_mdio            (),
+        .hps_io_mdio0_mdio0_mdc             (1'b0),
+        .hps_io_sdemmc1_sdemmc1_data0       (),
+        .hps_io_sdemmc1_sdemmc1_data1       (),
+        .hps_io_sdemmc1_sdemmc1_clk         (1'b0),
+        .hps_io_sdemmc1_sdemmc1_data2       (),
+        .hps_io_sdemmc1_sdemmc1_data3       (),
+        .hps_io_sdemmc1_sdemmc1_cmd         (),
+        .hps_io_spim0_spim0_clk             (1'b0),
+        .hps_io_spim0_spim0_mosi            (1'b0),
+        .hps_io_spim0_spim0_miso            (),
+        .hps_io_spim0_spim0_ss0_n           (1'b1),
+        .hps_io_uart0_uart0_tx              (1'b1),
+        .hps_io_uart0_uart0_rx              (),
+        .hps_io_usb31_usb31_clk             (),
+        .hps_io_usb31_usb31_stp             (1'b0),
+        .hps_io_usb31_usb31_dir             (),
+        .hps_io_usb31_usb31_data0           (),
+        .hps_io_usb31_usb31_data1           (),
+        .hps_io_usb31_usb31_nxt             (),
+        .hps_io_usb31_usb31_data2           (),
+        .hps_io_usb31_usb31_data3           (),
+        .hps_io_usb31_usb31_data4           (),
+        .hps_io_usb31_usb31_data5           (),
+        .hps_io_usb31_usb31_data6           (),
+        .hps_io_usb31_usb31_data7           (),
+        .hps_io_usb31phy_usb31phy_vbus_ctrl (1'b0),
+        .hps_io_usb31phy_usb31phy_usb31_id  (),
+        .hps_io_usb31phy_usb31phy_vbus_det  (),
+        .hps_io_usb31phy_usb31phy_over_curr (),
+        .hps_io_usb31phy_usb31phy_usb2_rst_n(1'b1),
+        .hps_reset_in_reset                 (1'b0),
+        .hps_ext_100m_clk_clk               (hps_ext_100m_clk),
 
         // HPS fabric peripherals
         .usb_pipe3_phy_ref_pad_clk_m   (1'b0),
@@ -201,105 +231,30 @@ module testbench ();
         .usb_pipe3_phy_tx_m            (),
         .usb_pipe3_phy_tx_p            (),
 
-        .emac_ptp_ref_clk_clk      (1'b0),
-        .emac1_mdio_gmii_mdi       (1'b0),
-        .emac1_mdio_gmii_mdc       (),
-        .emac1_mdio_gmii_mdo_e     (),
-        .emac1_mdio_gmii_mdo       (),
-        .emac1_phy_col             (1'b0),
-        .emac1_phy_crs             (1'b0),
-        .emac1_phy_rxd             (8'b0),
-        .emac1_phy_rxdv            (1'b0),
-        .emac1_phy_rxer            (1'b0),
-        .emac1_phy_mac_speed       (),
-        .emac1_phy_txd_gmii        (),
-        .emac1_phy_txd             (),
-        .emac1_phy_txen            (),
-        .emac1_phy_txer            (),
-        .emac1_rst_clk_app_n_reset (),
-        .emac1_rst_clk_rx_n_o_reset(),
-        .emac1_rst_clk_tx_n_o_reset(),
-        .emac1_phy_rxclk_clk       (1'b0),
-        .emac1_phy_txclk_i_clk     (1'b0),
-        .emac1_phy_txclk_o_clk     (),
-
-        .i3c1_f2h_sda      (1'b1),
-        .i3c1_h2f_sda      (),
-        .i3c1_scl_oe       (),
-        .i3c1_scl_pullup_en(),
-        .i3c1_sda_oe       (),
-        .i3c1_sda_pullup_en(),
-        .i3c1_scl_in_clk   (1'b0),
-        .i3c1_scl_out_clk  (),
+        .emac_ptp_ref_clk_clk(1'b0),
 
         // SDM IO
-        .sdmio_1_jtag_tdo_out          (),
-        .sdmio_2_jtag_tck_in           (1'b0),
-        .sdmio_3_jtag_tdi_in           (1'b0),
-        .sdmio_4_jtag_tms_in           (1'b0),
-        .sdmio_5_cfg_nconfig_in        (1'b1),
-        .sdmio_6_ref_refclk_in         (1'b0),
-        .sdmio_9_pm_i2c_sda_in         (1'b0),
-        .sdmio_9_pm_i2c_sda_oe         (1'b0),
-        .sdmio_9_pm_i2c_sda_out        (),
-        .sdmio_10_pm_i2c_scl_in        (1'b0),
-        .sdmio_10_pm_i2c_scl_oe        (1'b0),
-        .sdmio_10_pm_i2c_scl_out       (),
-        .sdmio_11_ospi_clk_out         (),
-        .sdmio_12_ospi_data0_in        (1'b0),
-        .sdmio_12_ospi_data0_oe        (1'b0),
-        .sdmio_12_ospi_data0_out       (),
-        .sdmio_13_ospi_data1_in        (1'b0),
-        .sdmio_13_ospi_data1_oe        (1'b0),
-        .sdmio_13_ospi_data1_out       (),
-        .sdmio_14_ospi_data2_in        (1'b0),
-        .sdmio_14_ospi_data2_oe        (1'b0),
-        .sdmio_14_ospi_data2_out       (),
-        .sdmio_15_ospi_data3_in        (1'b0),
-        .sdmio_15_ospi_data3_oe        (1'b0),
-        .sdmio_15_ospi_data3_out       (),
-        .sdmio_16_ospi_data4_in        (1'b0),
-        .sdmio_16_ospi_data4_oe        (1'b0),
-        .sdmio_16_ospi_data4_out       (),
-        .sdmio_17_ospi_data_stb_in     (1'b0),
-        .sdmio_17_ospi_data_stb_oe     (1'b0),
-        .sdmio_17_ospi_data_stb_out    (),
-        .sdmio_18_ospi_data5_in        (1'b0),
-        .sdmio_18_ospi_data5_oe        (1'b0),
-        .sdmio_18_ospi_data5_out       (),
-        .sdmio_19_ospi_data6_in        (1'b0),
-        .sdmio_19_ospi_data6_oe        (1'b0),
-        .sdmio_19_ospi_data6_out       (),
-        .sdmio_20_ospi_data7_in        (1'b0),
-        .sdmio_20_ospi_data7_oe        (1'b0),
-        .sdmio_20_ospi_data7_out       (),
-        .sdmio_21_ospi_rst_n_out       (),
-        .sdmio_22_ospi_cs0_n_out       (),
-        .sdmio_23_i3c_scl_in           (1'b0),
-        .sdmio_24_i3c_sda_in           (1'b0),
-        .sdmio_24_i3c_sda_oe           (1'b0),
-        .sdmio_24_i3c_sda_out          (),
-        .sdmio_33_dfx_dig_viewpin_0_in (1'b0),
-        .sdmio_33_dfx_dig_viewpin_0_oe (1'b0),
-        .sdmio_33_dfx_dig_viewpin_0_out(),
-        .sdmio_34_dfx_dig_viewpin_1_in (1'b0),
-        .sdmio_34_dfx_dig_viewpin_1_oe (1'b0),
-        .sdmio_34_dfx_dig_viewpin_1_out(),
+        .sdmio_1_jtag_tdo_out (),
+        .sdmio_2_jtag_tck_in  (1'b0),
+        .sdmio_3_jtag_tdi_in  (1'b0),
+        .sdmio_4_jtag_tms_in  (1'b0),
+        .sdmio_6_ref_refclk_in(1'b0),
 
         // External FPGA Reset
         .fpga_reset_n(fpga_reset_n)
     );
 
-    // Generated NoC clocks + synchronised resets for the H2F / LWH2F BFMs.
+    // Forces the undriven HPS NoC aclk inputs the in-HPS managers run on.
     bridges_clk_rst u_clk_rst ();
-    // TB-owned H2F / LWH2F BFMs (suppresses model-generated BFMs + self-tests).
-    hps_bridges_bfms u_bfms ();
 
     //==================================================================================================
     // clk and reset
     //==================================================================================================
     // DUT fpga_clk_100 (looped from o_osc_100mhz_clk_clk inside baseline_a520)
     assign fpga_clk_100_clk = dut.u_baseline_top.fpga_clk_100_clk;
+
+    // HPS reference clock (board oscillator, async to fpga_clk_100): 100 MHz
+    initial forever #5000 hps_ext_100m_clk = ~hps_ext_100m_clk;
     //==================================================================================================
     // HPS2FPGA AXI4 Object handles.
     //==================================================================================================
@@ -310,15 +265,79 @@ module testbench ();
     //---------------------------------------------------------
     AlteraAxiTransaction lwh2f_wr_tr, lwh2f_rd_tr;
 
-    // Enable BFM debug mode
-    //assign `h2f_bfm_m.dbg = 1;
-    //assign `lwh2f_bfm_m.dbg = 1;
-
-
     // Print initialization of the BFMs
     initial begin
         `h2f_bfm_m.AXI4MAN.bfm.hello();
         `lwh2f_bfm_m.AXI4LITEMAN.bfm.hello();
+    end
+
+    // F2SOC ACE5-Lite responder. Copied from soc_hps_ccu_sf. Under QUARTUS_SIMICS
+    // the stock model leaves the subordinate up and does not run these threads,
+    // so B/R never complete. Widths match altera_ace5lite_mm_subordinate_if_f2soc.
+    Ace5LiteMemory #(
+        .ACE5_LITE_DATA_BUS_WIDTH_IN_BYTES(32),
+        .ACE5_LITE_ADDR_WIDTH             (40),
+        .ACE5_LITE_ID_WIDTH               (7),
+        .ACE5_LITE_USER_WIDTH             (16)
+    ) f2soc_mem;
+
+    initial begin
+        f2soc_mem = new("HPS_MPFE_F2SOC_Memory");
+        fork
+            forever begin
+                @(posedge `f2soc_bfm_s.clk);
+                foreach (`f2soc_bfm_s.responder_bfm.responder_bfm_write_block.write_top.pending_write_transactions[i]) begin
+                    foreach (`f2soc_bfm_s.responder_bfm.responder_bfm_write_block.write_top.pending_write_transactions[i].burst.op_queue[j]) begin
+                        f2soc_mem.write_data_with_wstrb(
+                            `f2soc_bfm_s.responder_bfm.responder_bfm_write_block.write_top.pending_write_transactions[i].burst.op_queue[j]);
+                        `f2soc_bfm_s.responder_bfm.responder_bfm_write_block.write_top.pending_write_transactions[i].burst.op_queue[j].set_operation_executed();
+                    end
+                end
+            end
+            forever begin
+                @(posedge `f2soc_bfm_s.clk);
+                foreach (`f2soc_bfm_s.responder_bfm.responder_bfm_read_block.read_top.pending_read_transactions[i]) begin
+                    foreach (`f2soc_bfm_s.responder_bfm.responder_bfm_read_block.read_top.pending_read_transactions[i].burst.op_queue[j]) begin
+                        f2soc_mem.read_data_with_rstrb(
+                            `f2soc_bfm_s.responder_bfm.responder_bfm_read_block.read_top.pending_read_transactions[i].burst.op_queue[j]);
+                        `f2soc_bfm_s.responder_bfm.responder_bfm_read_block.read_top.pending_read_transactions[i].burst.op_queue[j].set_operation_executed();
+                    end
+                end
+            end
+        join
+    end
+
+    // LWF2H AXI4-Lite subordinate responder. Copied from soc_hps_lw_soc_noc_sf.
+    AlteraAxiTransaction lwf2h_tr_w, lwf2h_tr_r;
+    byte_t lwf2h_init_buf[];
+
+    initial begin
+        `lwf2h_bfm_s.AXI4LITESUB.bfm.s_reset();
+        fork
+            begin
+                lwf2h_init_buf = new[4];
+                lwf2h_init_buf = {<<byte_t{32'hffff_ffff}};
+                `lwf2h_bfm_s.host_memory.initialize_data(0, lwf2h_init_buf);
+            end
+        join
+        lwf2h_tr_w = `lwf2h_bfm_s.AXI4LITESUB.bfm.subordinate_bfm_wr_resp_tx();
+        lwf2h_tr_r = `lwf2h_bfm_s.AXI4LITESUB.bfm.subordinate_bfm_rd_resp_tx();
+
+        fork
+            forever begin
+                `lwf2h_bfm_s.AXI4LITESUB.bfm.do_write_address_ready(lwf2h_tr_w);
+            end
+            forever begin
+                `lwf2h_bfm_s.AXI4LITESUB.bfm.do_write_data_ready_mem(lwf2h_tr_w);
+                `lwf2h_bfm_s.AXI4LITESUB.bfm.do_write_data_response(lwf2h_tr_w);
+            end
+            forever begin
+                `lwf2h_bfm_s.AXI4LITESUB.bfm.do_read_address_ready(lwf2h_tr_r);
+            end
+            forever begin
+                `lwf2h_bfm_s.AXI4LITESUB.bfm.do_read_data_response(lwf2h_tr_r);
+            end
+        join
     end
 
     // Check if the nios_mem.hex file exists, and error out if it doesn't.
@@ -333,41 +352,36 @@ module testbench ();
     //==================================================================================================
     // Testbench tasks
     //==================================================================================================
-    task wait_for_nios_done();
-        //print(VERBOSITY_INFO, "Waiting for Nios Done");
-        fork : wait_watched
-            begin
-                while (dut.nios_done != 1'b1) begin
-                    @fpga_clk_100_clk;
-                end
+    // Three bridge tests call this at once. A fork/join_any plus disable
+    // leaves the timeout branch alive, so the delay $fatal still fires after
+    // nios_done has been seen. Count clocks in one thread.
+    task automatic wait_for_nios_done();
+        int guard = 0;
+        while (dut.nios_done != 1'b1) begin
+            @(posedge fpga_clk_100_clk);
+            guard++;
+            if (guard == 400000) begin  // 4 ms at 100 MHz
+                $display(
+                    "@%0t [FATAL] Nios Done not received (nios_start=%0b f2sdram_pass=%0b f2h_pass=%0b lwf2h_pass=%0b)",
+                    $time, dut.nios_start, dut.nios_f2sdram_pass, dut.nios_f2h_pass,
+                    dut.nios_lwf2h_pass);
+                $fatal(1, "Nios Done not received");
             end
-            begin
-                #100ms;
-                //print(VERBOSITY_FAILURE, "Nios Done not received");
-                $fatal;
-            end
-        join_any
-        disable wait_watched;
-        //print(VERBOSITY_INFO, "Nios Done received");
+        end
+        $display("Nios Done received at %0t", $time);
     endtask
 
-    task wait_for_nios_start();
-        //print(VERBOSITY_INFO, "Waiting for Nios Start");
-        fork : wait_watched
-            begin
-                while (dut.nios_start != 1'b1) begin
-                    @fpga_clk_100_clk;
-                end
-            end
-            begin
-                #10ms;
-                //print(VERBOSITY_FAILURE, "Nios Start not received");
-                $fatal;
-            end
-        join_any
-        disable wait_watched;
-        //print(VERBOSITY_INFO, "Nios Start received");
+    task automatic wait_for_nios_start();
+        int guard = 0;
+        while (dut.nios_start != 1'b1) begin
+            @(posedge fpga_clk_100_clk);
+            guard++;
+            if (guard == 200000) $fatal;  // 2 ms at 100 MHz
+        end
+        $display("Nios Start received at %0t", $time);
     endtask
+
+    // Bridge reset waits live in u_clk_rst (HPS brg_rstn + fabric aresetn).
 
     //==================================================================================================
     // Simulation Main
@@ -375,10 +389,33 @@ module testbench ();
 
     // Crete a simulation watchdog to avoid infinite simulation runs
     initial begin
-        #40000000ns;
+        #10000000ns;
         $display("Test Timeout...");
         $display("Baseline Simulation Test Failed!");
         $fatal;
+    end
+
+    // Sim-only: contain u_dbg_bridge_axi4 AXI valids for VCS.
+    //
+    // Why they float here: the VCS sim of axi_debug_manager_endpoint is an empty
+    // module inside // synthesis translate_off (no output drivers). Undriven
+    // m_*valid / address / reset_out are Z; once they enter Merlin they become X.
+    // The Questa OEM body (`ifdef QUESTA_INTEL_OEM) is not compiled under VCS.
+    //
+    // Not a HW bug: synthesis ignores that empty module and instantiates the real
+    // JTAG/streaming debug endpoint. Silicon does not float AXI valids for this
+    // reason. Do not treat this stub as a model of on-chip debug behavior.
+    //
+    // Why force here: dbg_bridge shares F2H ASE windowed slave (cmd_mux_010) with
+    // NiosV; X on an unused master poisons mux grant / waitrequest. Drive idle
+    // before time 0 so the mux never samples X. Prefer removing the bridge from
+    // VDS if debug is unused, or a small AXI-idle BFM if it must stay in the netlist.
+    initial begin
+        force dut.u_baseline_top.u_fabric_subsys.u_niosv_subsys.u_dbg_bridge_axi4_master_awvalid = 1'b0;
+        force dut.u_baseline_top.u_fabric_subsys.u_niosv_subsys.u_dbg_bridge_axi4_master_wvalid = 1'b0;
+        force dut.u_baseline_top.u_fabric_subsys.u_niosv_subsys.u_dbg_bridge_axi4_master_arvalid = 1'b0;
+        force dut.u_baseline_top.u_fabric_subsys.u_niosv_subsys.mm_interconnect_0.cmd_demux_001_src3_valid = 1'b0;
+        force dut.u_baseline_top.u_fabric_subsys.u_niosv_subsys.mm_interconnect_0.cmd_demux_002_src3_valid = 1'b0;
     end
 
     // Reset sequence
@@ -401,20 +438,14 @@ module testbench ();
             end
         join_none
 
-        $display("waiting for bfm reset.");
+        $display("waiting for reset.");
         fork
             begin
                 while (dut.sys_clk_100_reset_n != 1'b1) begin
                     @fpga_clk_100_clk;
                 end
             end
-            `h2f_bfm_m.AXI4MAN.bfm.m_reset();
-            `lwh2f_bfm_m.AXI4LITEMAN.bfm.m_reset();
         join
-
-        $display("collect response");
-        `h2f_bfm_m.AXI4MAN.bfm.do_collect_responses();
-        `lwh2f_bfm_m.AXI4LITEMAN.bfm.do_collect_responses();
 
         reset_done = 1;
         $display("Reset done Time = %0t", $time);
@@ -427,7 +458,6 @@ module testbench ();
         force dut.nios_enable = 1'b1;
 
         fork : bridge_test
-
             begin
                 // Odd transfers = full 256b (32B); even transfers = narrow 128b (16B).
                 // #1 full single, #2 narrow single, #3 full burst, #4 narrow burst.
@@ -468,7 +498,8 @@ module testbench ();
                 h2f_wr_tr = `h2f_bfm_m.AXI4MAN.bfm.manager_bfm_wr_tx(1, H2F_OCRAM_BASE_ADDR);
                 h2f_wr_tr.set_burst_length(0);
                 h2f_wr_tr.set_size(AXI4_BYTES_32);
-                h2f_wr_tr.set_burst_type(BURST_TYPE_FIXED);
+                // Agilex 27 hps_mnoc rejects FIXED (awburst=0) with SLVERR; use INCR.
+                h2f_wr_tr.set_burst_type(BURST_TYPE_INCR);
                 h2f_wr_tr.set_data_words(h2f_wr1_data, 0);
                 `h2f_bfm_m.AXI4MAN.bfm.put_transaction(h2f_wr_tr);
                 `h2f_bfm_m.AXI4MAN.bfm.drive_transaction();
@@ -488,7 +519,7 @@ module testbench ();
                 h2f_wr_tr = `h2f_bfm_m.AXI4MAN.bfm.manager_bfm_wr_tx(2, H2F_OCRAM_BASE_ADDR + 64);
                 h2f_wr_tr.set_burst_length(0);
                 h2f_wr_tr.set_size(AXI4_BYTES_16);
-                h2f_wr_tr.set_burst_type(BURST_TYPE_FIXED);
+                h2f_wr_tr.set_burst_type(BURST_TYPE_INCR);
                 h2f_wr_tr.set_data_words(h2f_wr2_data, 0);
                 `h2f_bfm_m.AXI4MAN.bfm.put_transaction(h2f_wr_tr);
                 `h2f_bfm_m.AXI4MAN.bfm.drive_transaction();
@@ -503,6 +534,7 @@ module testbench ();
                 //                   <burst_type>, <arvalid>, <rready>);
                 h2f_rd_tr = `h2f_bfm_m.AXI4MAN.bfm.manager_bfm_rd_tx(1, H2F_OCRAM_BASE_ADDR);
                 h2f_rd_tr.set_size(AXI4_BYTES_32);
+                h2f_rd_tr.set_burst_type(BURST_TYPE_INCR);
                 `h2f_bfm_m.AXI4MAN.bfm.put_transaction(h2f_rd_tr);
                 `h2f_bfm_m.AXI4MAN.bfm.drive_transaction();
                 if (h2f_rd_tr.get_data_words(0) == h2f_wr1_data) begin
@@ -527,6 +559,7 @@ module testbench ();
                 //                   <burst_type>, <arvalid>, <rready>);
                 h2f_rd_tr = `h2f_bfm_m.AXI4MAN.bfm.manager_bfm_rd_tx(2, H2F_OCRAM_BASE_ADDR + 64);
                 h2f_rd_tr.set_size(AXI4_BYTES_16);
+                h2f_rd_tr.set_burst_type(BURST_TYPE_INCR);
                 `h2f_bfm_m.AXI4MAN.bfm.put_transaction(h2f_rd_tr);
                 `h2f_bfm_m.AXI4MAN.bfm.drive_transaction();
                 if (h2f_narrow_match(
@@ -746,10 +779,9 @@ module testbench ();
                 $display("\n@%0t, ************ LWHPS2FPGA - START OF WRITE TEST **********\n",
                          $time);
 
+                // AXI4-Lite has no awburst/awlen; do not set burst attrs here.
                 lwh2f_wr_tr = `lwh2f_bfm_m.AXI4LITEMAN.bfm.manager_bfm_wr_tx(2, LWH2F_LED_PIO_ADDR);
                 lwh2f_wr_tr.set_size(AXI4_BYTES_4);
-                lwh2f_wr_tr.set_burst_length(0);
-                lwh2f_wr_tr.set_burst_type(BURST_TYPE_FIXED);
                 lwh2f_wr_tr.set_data_words(32'habcdef12, 0);
                 lwh2f_wr_tr.set_write_strobes(4'hf, 0);
                 `lwh2f_bfm_m.AXI4LITEMAN.bfm.put_transaction(lwh2f_wr_tr);
@@ -764,8 +796,6 @@ module testbench ();
                 lwh2f_storeMessage("LWHPS2FPGA Read #1 at LWH2F_SYSID_ADDR");
                 lwh2f_rd_tr = `lwh2f_bfm_m.AXI4LITEMAN.bfm.manager_bfm_rd_tx(1, LWH2F_SYSID_ADDR);
                 lwh2f_rd_tr.set_size(AXI4_BYTES_4);
-                lwh2f_rd_tr.set_burst_length(0);
-                lwh2f_rd_tr.set_burst_type(BURST_TYPE_FIXED);
                 `lwh2f_bfm_m.AXI4LITEMAN.bfm.put_transaction(lwh2f_rd_tr);
                 `lwh2f_bfm_m.AXI4LITEMAN.bfm.drive_transaction();
                 if (lwh2f_rd_tr.get_data_words(0) == LWH2F_SYSID_VALUE) begin
@@ -792,8 +822,6 @@ module testbench ();
                 lwh2f_storeMessage("LWHPS2FPGA Read #2 at LWH2F_LED_PIO_ADDR");
                 lwh2f_rd_tr = `lwh2f_bfm_m.AXI4LITEMAN.bfm.manager_bfm_rd_tx(2, LWH2F_LED_PIO_ADDR);
                 lwh2f_rd_tr.set_size(AXI4_BYTES_4);
-                lwh2f_rd_tr.set_burst_length(0);
-                lwh2f_rd_tr.set_burst_type(BURST_TYPE_FIXED);
                 `lwh2f_bfm_m.AXI4LITEMAN.bfm.put_transaction(lwh2f_rd_tr);
                 `lwh2f_bfm_m.AXI4LITEMAN.bfm.drive_transaction();
                 if (lwh2f_rd_tr.get_data_words(0) == 32'habcdef12) begin
@@ -879,7 +907,7 @@ module testbench ();
                 f2h_storeMessage("**************** Test FPGA2HPS Bridge *****************");
                 f2h_storeMessage("*******************************************************");
                 f2h_storeMessage(
-                    "[TESTINFO]: F2H monitor on HPS fpga2hpsmem (f2soc ACE5-Lite; no sub_bfm)");
+                    "[TESTINFO]: F2H monitor on HPS fpga2hps (f2soc ACE5-Lite; TB mem responder)");
 
                 wait_for_nios_start();
                 f2h_storeMessage("[TESTINFO]: Test Sequence for F2H Started (NiosV manager)");
@@ -894,22 +922,22 @@ module testbench ();
                         begin : f2h_traffic_mon
                             while (dut.nios_done !== 1'b1) begin
                                 @(posedge fpga_clk_100_clk);
-                                if (`f2h_mon.fpga2hpsmem_awvalid === 1'b1 &&
-                                    `f2h_mon.fpga2hpsmem_awready === 1'b1)
+                                if (`f2h_mon.fpga2hps_awvalid === 1'b1 &&
+                                    `f2h_mon.fpga2hps_awready === 1'b1)
                                     f2h_txn_count++;
-                                if (`f2h_mon.fpga2hpsmem_arvalid === 1'b1 &&
-                                    `f2h_mon.fpga2hpsmem_arready === 1'b1)
+                                if (`f2h_mon.fpga2hps_arvalid === 1'b1 &&
+                                    `f2h_mon.fpga2hps_arready === 1'b1)
                                     f2h_txn_count++;
-                                if (`f2h_mon.fpga2hpsmem_rvalid === 1'b1 &&
-                                    `f2h_mon.fpga2hpsmem_rready === 1'b1) begin
+                                if (`f2h_mon.fpga2hps_rvalid === 1'b1 &&
+                                    `f2h_mon.fpga2hps_rready === 1'b1) begin
                                     f2h_r_count++;
                                     if (f2h_r_count <= 2)
-                                        f2h_rd_data[f2h_r_count-1] = `f2h_mon.fpga2hpsmem_rdata;
+                                        f2h_rd_data[f2h_r_count-1] = `f2h_mon.fpga2hps_rdata;
                                     if (f2h_r_count <= 8)
                                         f2h_storeMessage($sformatf(
                                                          "[READDATA]: F2H [%0d] = 0x%h",
                                                          f2h_r_count,
-                                                         `f2h_mon.fpga2hpsmem_rdata
+                                                         `f2h_mon.fpga2hps_rdata
                                                          ));
                                 end
                             end
@@ -948,6 +976,57 @@ module testbench ();
                     f2h_pass = 0;
                 end
             end
+
+            begin
+                lwf2h_storeMessage("*******************************************************");
+                lwf2h_storeMessage("*************** Test LWF2H Bridge *****************");
+                lwf2h_storeMessage("*******************************************************");
+
+                wait_for_nios_start();
+                lwf2h_storeMessage(
+                    "[TESTINFO]: LWF2H monitor on fabric u_lwfpga2hps_bridge.m0 (TB subordinate responder)");
+
+                begin : lwf2h_nios_done_with_monitor
+                    lwf2h_txn_count = 0;
+                    lwf2h_r_count = 0;
+                    fork
+                        begin
+                            wait_for_nios_done();
+                        end
+                        begin : lwf2h_traffic_mon
+                            while (dut.nios_done !== 1'b1) begin
+                                @(posedge fpga_clk_100_clk);
+                                if (`lwf2h_mon.m0_awvalid === 1'b1 &&
+                                    `lwf2h_mon.m0_awready === 1'b1)
+                                    lwf2h_txn_count++;
+                                if (`lwf2h_mon.m0_arvalid === 1'b1 &&
+                                    `lwf2h_mon.m0_arready === 1'b1)
+                                    lwf2h_txn_count++;
+                                if (`lwf2h_mon.m0_rvalid === 1'b1 && `lwf2h_mon.m0_rready === 1'b1)
+                                    lwf2h_r_count++;
+                            end
+                        end : lwf2h_traffic_mon
+                    join
+                    if (lwf2h_txn_count == 0)
+                        lwf2h_storeMessage("[WARNING]: NiosV LWF2H traffic not observed");
+                    else
+                        lwf2h_storeMessage($sformatf(
+                                           "[TESTINFO]: NiosV LWF2H traffic observed: %0d transaction(s), %0d read beat(s)",
+                                           lwf2h_txn_count,
+                                           lwf2h_r_count
+                                           ));
+                end : lwf2h_nios_done_with_monitor
+                repeat (1000) @fpga_clk_100_clk;
+                lwf2h_storeMessage("*************** END OF LWF2H TEST ***************\n");
+
+                if (dut.nios_lwf2h_pass == 1'b1) begin
+                    lwf2h_storeMessage("LWF2H Test Pass!");
+                    lwf2h_pass = 1;
+                end else begin
+                    lwf2h_storeMessage("LWF2H Test Fail!");
+                    lwf2h_pass = 0;
+                end
+            end
         join
 
         foreach (h2f_messageQueue[i]) begin
@@ -961,6 +1040,9 @@ module testbench ();
         end
         foreach (f2h_messageQueue[i]) begin
             $display("%s", f2h_messageQueue[i]);
+        end
+        foreach (lwf2h_messageQueue[i]) begin
+            $display("%s", lwf2h_messageQueue[i]);
         end
         $display("@%0t*********************************************", $time);
         $display("@%0t************** TEST SUMMARY *****************", $time);
@@ -987,6 +1069,12 @@ module testbench ();
             $display("F2H Test -- PASS");
         end else begin
             $display("F2H Test -- FAIL");
+            test_pass = 0;
+        end
+        if (lwf2h_pass) begin
+            $display("LWF2H Test -- PASS");
+        end else begin
+            $display("LWF2H Test -- FAIL");
             test_pass = 0;
         end
 

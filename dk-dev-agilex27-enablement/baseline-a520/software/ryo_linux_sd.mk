@@ -36,9 +36,22 @@ build-sw: $(RYO_IMAGE_DIR)/sdcard.img
 $(RYO_IMAGE_DIR)/sdcard.img: $(RYO_BUILD_SCRIPT)
 	cd software/ryo_linux && ./ryo_linux_sd.sh
 
+RYO_SD_INSTALL_FILES := \
+	$(INSTALL_ROOT_ARTIFACTS)/software/ryo_linux/sdcard.img \
+	$(INSTALL_ROOT_ARTIFACTS)/software/ryo_linux/u-boot-spl-dtb.hex \
+	$(INSTALL_ROOT_ARTIFACTS)/software/ryo_linux/u-boot-spl-dtb.bin
+
 .PHONY: install-sw
-install-sw: $(INSTALL_ROOT_ARTIFACTS)/software/ryo_linux/sdcard.img
+install-sw: $(RYO_SD_INSTALL_FILES)
 
 $(INSTALL_ROOT_ARTIFACTS)/software/ryo_linux/sdcard.img: $(RYO_IMAGE_DIR)/sdcard.img
 	mkdir -p $(dir $@)
 	cp -f $(RYO_IMAGE_DIR)/sdcard.img $@
+
+$(INSTALL_ROOT_ARTIFACTS)/software/ryo_linux/u-boot-spl-dtb.hex: $(RYO_IMAGE_DIR)/sdcard.img
+	mkdir -p $(dir $@)
+	cp -f $(RYO_IMAGE_DIR)/u-boot-socfpga/spl/u-boot-spl-dtb.hex $@
+
+$(INSTALL_ROOT_ARTIFACTS)/software/ryo_linux/u-boot-spl-dtb.bin: $(RYO_IMAGE_DIR)/sdcard.img
+	mkdir -p $(dir $@)
+	cp -f $(RYO_IMAGE_DIR)/u-boot-socfpga/spl/u-boot-spl-dtb.bin $@

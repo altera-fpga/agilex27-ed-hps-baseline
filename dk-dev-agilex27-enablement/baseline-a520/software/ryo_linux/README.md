@@ -1,6 +1,6 @@
 # Roll-your-own Linux
 
-Reference example for building minimal software required for Altera Agilex 5 HPS platforms.
+Reference example for building minimal software required for Altera Agilex 27 HPS platforms.
 
 The script guides you through building Arm Trusted Firmware (ATF), U-Boot, the Linux kernel,
 and a minimal root filesystem using default configurations. It also downloads the toolchains

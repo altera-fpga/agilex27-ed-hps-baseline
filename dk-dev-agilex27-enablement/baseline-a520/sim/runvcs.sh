@@ -10,6 +10,10 @@ DESIGN_ROOT_DIR="$(realpath $SCRIPT_DIR/..)"
 # Toplevel sim script generation
 SIM_SCRIPT_GEN_DIR=$DESIGN_ROOT_DIR/sim_setup_baseline_a520
 
+# +define+QUARTUS_SIMICS keeps the HPS model's built-in H2F/LWH2F stimulus and
+# its F2SOC / lw_noc2soc response threads off. baseline_a520_tb.sv owns those
+# responses.
+
 if [ ! -f synopsys_sim.setup ]; then
 
 cp $SIM_SCRIPT_GEN_DIR/synopsys/vcsmx/synopsys_sim.setup .
@@ -59,6 +63,7 @@ if [ ! -f vcs_libs_comp.done ]; then
 source $SIM_SCRIPT_GEN_DIR/synopsys/vcsmx/vcsmx_setup.sh \
 SKIP_ELAB=1 \
 SKIP_SIM=1 \
+USER_DEFINED_VERILOG_COMPILE_OPTIONS="+define+QUARTUS_SIMICS" \
 QSYS_SIMDIR=$SIM_SCRIPT_GEN_DIR
 
 touch vcs_libs_comp.done
@@ -75,7 +80,6 @@ vlogan -sverilog $DESIGN_ROOT_DIR/baseline_a520.sv
 vlogan -sverilog $DESIGN_ROOT_DIR/sim/hps_h2f_pkg.sv
 vlogan -sverilog $DESIGN_ROOT_DIR/sim/hps_h2f_lw_pkg.sv
 vlogan -sverilog $DESIGN_ROOT_DIR/sim/bridges_clk_rst.sv
-vlogan -sverilog $DESIGN_ROOT_DIR/sim/hps_bridges_bfms.sv
 vlogan -sverilog $DESIGN_ROOT_DIR/sim/baseline_a520_tb.sv
 
 # ------------------------------------------------------------------------------

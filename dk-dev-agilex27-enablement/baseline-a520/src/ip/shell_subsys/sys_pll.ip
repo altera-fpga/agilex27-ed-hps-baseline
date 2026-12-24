@@ -14,14 +14,14 @@ Altera and sold by Altera or its authorized distributors.-->
   <ipxact:vendor>Altera</ipxact:vendor>
   <ipxact:library>sys_pll</ipxact:library>
   <ipxact:name>iopll_0</ipxact:name>
-  <ipxact:version>21.1.0</ipxact:version>
+  <ipxact:version>21.2.0</ipxact:version>
   <ipxact:busInterfaces>
     <ipxact:busInterface>
       <ipxact:name>refclk</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="clock" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="clock" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="clock" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="clock" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -65,10 +65,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>locked</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="conduit" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="conduit" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -112,10 +112,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>reset</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="reset" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="reset" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="reset" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="reset" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -154,10 +154,10 @@ Altera and sold by Altera or its authorized distributors.-->
     </ipxact:busInterface>
     <ipxact:busInterface>
       <ipxact:name>outclk0</ipxact:name>
-      <ipxact:busType vendor="intel" library="intel" name="clock" version="26.3"></ipxact:busType>
+      <ipxact:busType vendor="altera" library="altera" name="clock" version="27.1"></ipxact:busType>
       <ipxact:abstractionTypes>
         <ipxact:abstractionType>
-          <ipxact:abstractionRef vendor="intel" library="intel" name="clock" version="26.3"></ipxact:abstractionRef>
+          <ipxact:abstractionRef vendor="altera" library="altera" name="clock" version="27.1"></ipxact:abstractionRef>
           <ipxact:portMaps>
             <ipxact:portMap>
               <ipxact:logicalPort>
@@ -283,7 +283,7 @@ Altera and sold by Altera or its authorized distributors.-->
       <ipxact:vendor>Altera</ipxact:vendor>
       <ipxact:library>sys_pll</ipxact:library>
       <ipxact:name>altera_iopll</ipxact:name>
-      <ipxact:version>21.1.0</ipxact:version>
+      <ipxact:version>21.2.0</ipxact:version>
     </altera:entity_info>
     <altera:altera_module_parameters>
       <ipxact:parameters>
@@ -412,6 +412,11 @@ Altera and sold by Altera or its authorized distributors.-->
           <ipxact:displayName></ipxact:displayName>
           <ipxact:value>c_m_cnt_in_src_ph_mux_clk</ipxact:value>
         </ipxact:parameter>
+        <ipxact:parameter parameterId="ALWAYS_GENERATE_QSYS_EXAMPLE_DESIGN" type="bit">
+          <ipxact:name>ALWAYS_GENERATE_QSYS_EXAMPLE_DESIGN</ipxact:name>
+          <ipxact:displayName></ipxact:displayName>
+          <ipxact:value>false</ipxact:value>
+        </ipxact:parameter>
         <ipxact:parameter parameterId="system_info_device_family" type="string">
           <ipxact:name>system_info_device_family</ipxact:name>
           <ipxact:displayName>Device Family</ipxact:displayName>
@@ -420,7 +425,7 @@ Altera and sold by Altera or its authorized distributors.-->
         <ipxact:parameter parameterId="system_info_device_component" type="string">
           <ipxact:name>system_info_device_component</ipxact:name>
           <ipxact:displayName>Component</ipxact:displayName>
-          <ipxact:value>A27_WHITEBOARD_PART</ipxact:value>
+          <ipxact:value>A27F031BN24AEFXR0</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="system_info_device_iobank_rev" type="string">
           <ipxact:name>system_info_device_iobank_rev</ipxact:name>
@@ -430,17 +435,17 @@ Altera and sold by Altera or its authorized distributors.-->
         <ipxact:parameter parameterId="system_part_trait_speed_grade" type="string">
           <ipxact:name>system_part_trait_speed_grade</ipxact:name>
           <ipxact:displayName>Speed Grade Trait</ipxact:displayName>
-          <ipxact:value>2</ipxact:value>
+          <ipxact:value>FLEXIBLE</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="system_part_trait_iobank_rev" type="string">
           <ipxact:name>system_part_trait_iobank_rev</ipxact:name>
           <ipxact:displayName>IO Bank Revision Trait</ipxact:displayName>
-          <ipxact:value></ipxact:value>
+          <ipxact:value>HSIO91</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="system_info_device_speed_grade" type="string">
           <ipxact:name>system_info_device_speed_grade</ipxact:name>
           <ipxact:displayName>Speed Grade</ipxact:displayName>
-          <ipxact:value>2</ipxact:value>
+          <ipxact:value>FLEXIBLE</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="gui_usr_device_speed_grade" type="string">
           <ipxact:name>gui_usr_device_speed_grade</ipxact:name>
@@ -602,6 +607,11 @@ Altera and sold by Altera or its authorized distributors.-->
           <ipxact:displayName>Second Reference Clock Frequency</ipxact:displayName>
           <ipxact:value>100.0</ipxact:value>
         </ipxact:parameter>
+        <ipxact:parameter parameterId="gui_refclk1_frequency_ps" type="real">
+          <ipxact:name>gui_refclk1_frequency_ps</ipxact:name>
+          <ipxact:displayName>Reference Clock Frequency</ipxact:displayName>
+          <ipxact:value>10000.0</ipxact:value>
+        </ipxact:parameter>
         <ipxact:parameter parameterId="gui_en_phout_ports" type="bit">
           <ipxact:name>gui_en_phout_ports</ipxact:name>
           <ipxact:displayName>Enable access to PLL DPA output port</ipxact:displayName>
@@ -627,10 +637,10 @@ Altera and sold by Altera or its authorized distributors.-->
           <ipxact:displayName>Multiply Factor (M-Counter)</ipxact:displayName>
           <ipxact:value>6</ipxact:value>
         </ipxact:parameter>
-        <ipxact:parameter parameterId="gui_multiply_fraction" type="int">
+        <ipxact:parameter parameterId="gui_multiply_fraction" type="real">
           <ipxact:name>gui_multiply_fraction</ipxact:name>
           <ipxact:displayName>Multiply Factor (Fraction)</ipxact:displayName>
-          <ipxact:value>0</ipxact:value>
+          <ipxact:value>0.0</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="gui_use_slvs_refclk" type="bit">
           <ipxact:name>gui_use_slvs_refclk</ipxact:name>
@@ -740,6 +750,11 @@ Altera and sold by Altera or its authorized distributors.-->
         <ipxact:parameter parameterId="gui_enable_permit_cal" type="bit">
           <ipxact:name>gui_enable_permit_cal</ipxact:name>
           <ipxact:displayName>Connect to an upstream PLL through Core Clock Network Cascading (create a permit_cal input signal)</ipxact:displayName>
+          <ipxact:value>false</ipxact:value>
+        </ipxact:parameter>
+        <ipxact:parameter parameterId="gui_set_permit_cal_pll_as_standalone" type="bit">
+          <ipxact:name>gui_set_permit_cal_pll_as_standalone</ipxact:name>
+          <ipxact:displayName>Set PLL as standalone</ipxact:displayName>
           <ipxact:value>false</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="gui_enable_upstream_out_clk" type="bit">
@@ -1630,7 +1645,7 @@ Altera and sold by Altera or its authorized distributors.-->
         <ipxact:parameter parameterId="hp_qsys_scripting_mode" type="bit">
           <ipxact:name>hp_qsys_scripting_mode</ipxact:name>
           <ipxact:displayName>hp_qsys_scripting_mode</ipxact:displayName>
-          <ipxact:value>true</ipxact:value>
+          <ipxact:value>false</ipxact:value>
         </ipxact:parameter>
       </ipxact:parameters>
     </altera:altera_module_parameters>
@@ -1660,7 +1675,7 @@ Altera and sold by Altera or its authorized distributors.-->
         <ipxact:parameter parameterId="device" type="string">
           <ipxact:name>device</ipxact:name>
           <ipxact:displayName>Device</ipxact:displayName>
-          <ipxact:value>A27_WHITEBOARD_PART</ipxact:value>
+          <ipxact:value>A27F031BN24AEFXR0</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="deviceFamily" type="string">
           <ipxact:name>deviceFamily</ipxact:name>
@@ -1670,7 +1685,7 @@ Altera and sold by Altera or its authorized distributors.-->
         <ipxact:parameter parameterId="deviceSpeedGrade" type="string">
           <ipxact:name>deviceSpeedGrade</ipxact:name>
           <ipxact:displayName>Device Speed Grade</ipxact:displayName>
-          <ipxact:value>2</ipxact:value>
+          <ipxact:value>FLEXIBLE</ipxact:value>
         </ipxact:parameter>
         <ipxact:parameter parameterId="generationId" type="int">
           <ipxact:name>generationId</ipxact:name>
