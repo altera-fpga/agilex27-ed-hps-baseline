@@ -20,6 +20,7 @@ This design demonstrates the following system integration between Hard Processor
   - HPS Peripheral and I/O (SD/MMC, EMAC, MDIO, USB, I3C, JTAG, UART, and GPIO)
   - HPS Clock and Reset
   - HPS FPGA Bridge and Interrupt
+    - Note: The System MMU port in F2H and F2SDRAM bridges is disabled by default in this baseline design.
 - HPS EMIF configuration
 - System integration with FPGA IPs
   - Fabric subsystem comprising the NiosV subsystem, 256 KB of FPGA on-chip memory, System ID, and Programmable I/O (PIO) IP that controls the DIP switches, push buttons, and LEDs.
@@ -41,9 +42,9 @@ Set the `dr_mode` property as follows.
 ## Project Details
 
 - **Family**: Agilex 27
-- **Quartus Version**: 26.3
+- **Quartus Version**: 27.1eap
 - **Development Kit**: Agilex 27 Development Kit (OOBE / HPS Enablement Expansion Board)
-- **Device Part**: A27_WHITEBOARD_PART
+- **Device Part**: A27F031BN24AEFXR0
 - **Category**: HPS
 - **Source**: Quartus Prime Pro
 - **URL**: https://github.com/altera-fpga/agilex27-ed-hps-baseline
@@ -194,9 +195,9 @@ Compile the design from **this design directory** with Quartus available on `PAT
 make build
 ```
 
-Alternatively, open `top.qpf` in Quartus Prime and run a full compilation. Bitstreams and the core RBF are written to `output_files/` when the build completes.
+Alternatively, open `top.qpf` in Quartus Prime and run a full compilation.
 
-Note: this whiteboard project uses the elaboration-only Quartus flow (`USE_ELAB_ONLY_FLOW := 1` in `project_config.mk`). In this flow, `make build` runs `quartus_syn --quick_elab` and does not generate a place-and-route bitstream or core RBF. Full compilation and bitstream generation are restored when this flag is cleared.
+Note: in this project, `make build` runs the full Quartus compilation (synthesis, place-and-route, and timing analysis), but skips the Assembler and Power Analyzer (`USE_ELAB_ONLY_FLOW := 0` and `USE_ASM_AND_POW_FLOW := 0` in `project_config.mk`). No programming bitstream (SOF) or core RBF is generated; the `.sof` and `.core.rbf` files in `output_files/` are empty placeholders.
 
 ## Simulation
 
@@ -208,7 +209,7 @@ A testbench is provided in the `sim/` folder.
 make prep
 ```
 
-This step generates the simulation fileset and scripts required by the testbench.
+This step generates the simulation fileset and scripts required by the testbench. Not needed if `make build` has already been run.
 
 2. **Run the simulation** — from the `sim/` directory, run the script for the required simulator:
 
@@ -224,6 +225,12 @@ For QuestaSim and Questa FE simulator,
 ./runquesta.sh
 ```
 
+For Xcelium simulator,
+
+```bash
+./runxcelium.sh
+```
+
 To run the preparation step and the default VCS flow in a single step from this design directory:
 
 ```bash
@@ -231,8 +238,7 @@ make sim
 ```
 
 ## Known limitations
-- This whiteboard project currently enables the elaboration-only Quartus flow (`USE_ELAB_ONLY_FLOW := 1` in `project_config.mk`). Full place-and-route and bitstream generation are restored when this flag is cleared for production silicon builds.
+- The Assembler and Power Analyzer are disabled in this project (`USE_ASM_AND_POW_FLOW := 0` in `project_config.mk`). `make build` completes place-and-route and timing analysis but does not generate a programming bitstream (SOF) or core RBF.
+- Timing analysis reports a hold violation on the HPS FPGA-to-SoC (F2SOC) ready path, at the periphery-to-core hyper-registers inside the HPS component (`*|hps_720_520_component|ccu_gen.f2soc_core_gen.f2soc_rdyl_gen.*`). This is a fixed silicon path that is missing a constraint in the HPS IP SDC, not a design issue. Until the HPS IP SDC is fixed, `baseline_a520.sdc` waives the hold check on this path with `set_false_path -hold`.
 - The HPS pin mux, Config QHIP, and EMIF settings in this design are provided for reference only and may change for production silicon and board bring-up.
-- The Xcelium simulator is not supported in this release.
 - Config QHIP reports unconnected-input warnings for valid write-only and read-only usage.
-- Simulation support for the following interfaces has not yet been implemented: lwsdm2hps, lwhps2sdm, sdm2hps, and LWFPGA2HPS.

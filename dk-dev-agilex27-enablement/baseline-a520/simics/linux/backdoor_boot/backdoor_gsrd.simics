@@ -4,6 +4,7 @@ $image_filename = "Image"
 $dtb_filename = "socfpga_agilex27_socdk.dtb"
 $bd_image_filename = "console-image-minimal-agilex27.rootfs.cpio.gz.u-boot"
 $sdm_hmod_fw_image_filename = "binaries/sdm_hmod_fw/sdm_hmod_fw.hex"
+$iossm_hmod_fw_image_filename = "binaries/iossm_hmod_fw/iossm_hmod_fw.hex"
 $create_hps_sd_card = FALSE
 $create_hps_sd_card1 = FALSE
 $create_hps_mmc = FALSE

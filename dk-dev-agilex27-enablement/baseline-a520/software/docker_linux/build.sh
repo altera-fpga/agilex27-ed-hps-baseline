@@ -1,7 +1,7 @@
 #! /bin/bash
 
 # Prerequisites:
-# - Initialize your .gitconfig file (git clone access for https://github.com/altera-fpga/meta-altera-fpga)
+# - Initialize your .gitconfig file (innersource clone access for meta-altera-fpga)
 
 # Command line parameters:
 # - BOOT_SOURCE: must be 'sd' (Docker support is SD/MMC only)

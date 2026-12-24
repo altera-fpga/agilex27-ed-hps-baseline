@@ -1,0 +1,111 @@
+#! /bin/bash
+set -eo pipefail
+
+export INCA_64BIT=1
+
+# Determine the path to the bash script
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Toplevel design directory
+DESIGN_ROOT_DIR="$(realpath $SCRIPT_DIR/..)"
+
+# Toplevel sim script generation (match runvcs.sh / runquesta.sh)
+SIM_SCRIPT_GEN_DIR=$DESIGN_ROOT_DIR/sim_setup_ddrless
+
+# +define+QUARTUS_SIMICS keeps the HPS model's built-in H2F/LWH2F stimulus off
+# so ddrless_tb.sv can drive those managers.
+
+cp -rf $SIM_SCRIPT_GEN_DIR/xcelium/cds.lib $SIM_SCRIPT_GEN_DIR/xcelium/cds_libs $SIM_SCRIPT_GEN_DIR/xcelium/hdl.var .
+
+# # TOP-LEVEL TEMPLATE - BEGIN
+# #
+# # QSYS_SIMDIR is used in the Quartus-generated IP simulation script to
+# # construct paths to the files required to simulate the IP in your Quartus
+# # project. By default, the IP script assumes that you are launching the
+# # simulator from the IP script location. If launching from another
+# # location, set QSYS_SIMDIR to the output directory you specified when you
+# # generated the IP script, relative to the directory from which you launch
+# # the simulator. In this case, you must also copy the generated files
+# # "cds.lib" and "hdl.var" - plus the directory "cds_libs" if generated -
+# # into the location from which you launch the simulator, or incorporate
+# # into any existing library setup.
+# #
+# # Run Quartus-generated IP simulation script once to compile Quartus EDA
+# # simulation libraries and Quartus-generated IP simulation files, and copy
+# # any ROM/RAM initialization files to the simulation directory.
+# # - If necessary, specify any compilation options:
+# #   USER_DEFINED_COMPILE_OPTIONS
+# #   USER_DEFINED_VHDL_COMPILE_OPTIONS applied to vhdl compiler
+# #   USER_DEFINED_VERILOG_COMPILE_OPTIONS applied to verilog compiler
+# #
+# source <script generation output directory>/xcelium/xcelium_setup.sh \
+# SKIP_ELAB=1 \
+# SKIP_SIM=1 \
+# USER_DEFINED_COMPILE_OPTIONS=<compilation options for your design> \
+# USER_DEFINED_VHDL_COMPILE_OPTIONS=<VHDL compilation options for your design> \
+# USER_DEFINED_VERILOG_COMPILE_OPTIONS=<Verilog compilation options for your design> \
+# QSYS_SIMDIR=<script generation output directory>
+# #
+
+source $SIM_SCRIPT_GEN_DIR/xcelium/xcelium_setup.sh \
+SKIP_ELAB=1 \
+SKIP_SIM=1 \
+USER_DEFINED_VERILOG_COMPILE_OPTIONS="+define+QUARTUS_SIMICS" \
+QSYS_SIMDIR=$SIM_SCRIPT_GEN_DIR
+
+# Compile all design files and testbench files, including the top level.
+# (These are all the files required for simulation other than the files
+# compiled by the IP script)
+#
+xmvlog -sv +define+QUARTUS_SIMICS $DESIGN_ROOT_DIR/src/debounce.sv
+xmvlog -sv +define+QUARTUS_SIMICS $QUARTUS_ROOTDIR/../ip/altera/primitives/altera_std_synchronizer/altera_std_synchronizer.v
+xmvlog -sv +define+QUARTUS_SIMICS $DESIGN_ROOT_DIR/src/clocks_and_resets.sv
+xmvlog -sv +define+QUARTUS_SIMICS $DESIGN_ROOT_DIR/ddrless.sv
+xmvlog -sv +define+QUARTUS_SIMICS $DESIGN_ROOT_DIR/sim/hps_h2f_pkg.sv
+xmvlog -sv +define+QUARTUS_SIMICS $DESIGN_ROOT_DIR/sim/hps_h2f_lw_pkg.sv
+xmvlog -sv +define+QUARTUS_SIMICS $DESIGN_ROOT_DIR/sim/bridges_clk_rst.sv
+xmvlog -sv +define+QUARTUS_SIMICS $DESIGN_ROOT_DIR/sim/ddrless_tb.sv
+
+#
+# TOP_LEVEL_NAME is used in this script to set the top-level simulation or
+# testbench module/entity name.
+#
+# Run the IP script again to elaborate and simulate the top level:
+# - Specify TOP_LEVEL_NAME and USER_DEFINED_ELAB_OPTIONS.
+# - Override the default USER_DEFINED_SIM_OPTIONS. For example, to run
+#   until $finish(), set to an empty string: USER_DEFINED_SIM_OPTIONS="".
+
+USER_DEFINED_ELAB_OPTIONS="\"\
+  -timescale '1ps/1ps' \
+  -no_mixed_bus \
+  -enable_enh_param_arch \
+  -ENABLE_BIND_WITH_COMMON_PKG \""
+
+# Override generated default (-input "@run 100; exit") so the TB can $finish.
+USER_DEFINED_SIM_OPTIONS="\"\
+  -MESSAGES \""
+
+source $SIM_SCRIPT_GEN_DIR/xcelium/xcelium_setup.sh \
+SKIP_FILE_COPY=1 \
+SKIP_DEV_COM=1 \
+SKIP_COM=1 \
+TOP_LEVEL_NAME="'testbench'" \
+QSYS_SIMDIR=$SIM_SCRIPT_GEN_DIR \
+USER_DEFINED_ELAB_OPTIONS="$USER_DEFINED_ELAB_OPTIONS" \
+USER_DEFINED_SIM_OPTIONS="$USER_DEFINED_SIM_OPTIONS"
+#
+# TOP-LEVEL TEMPLATE - END
+
+# Check simulation results for errors
+if [ -f xmsim.log ]; then
+    if grep -qE '\*E,|\*F,|Test -- FAIL|Simulation Test Failed' xmsim.log; then
+        echo "ERROR: Simulation failed! Check xmsim.log for details."
+        exit 1
+    else
+        echo "Simulation completed successfully."
+        exit 0
+    fi
+else
+    echo "ERROR: xmsim.log file not found!"
+    exit 1
+fi

@@ -58,10 +58,13 @@ INSTALL_RPT_NAMES += \
 	syn.rpt \
 	fit.rpt \
 	sta.rpt \
+	flow.rpt
+endif
+ifeq ($(USE_ASM_AND_POW_FLOW),1)
+INSTALL_RPT_NAMES += \
+	tq.drc.signoff.rpt \
 	asm.rpt \
-	pow.rpt \
-	flow.rpt \
-	tq.drc.signoff.rpt
+	pow.rpt
 endif
 
 ##############################################################################
@@ -102,7 +105,6 @@ ALL_INSTALL_TARGETS += $(addsuffix -install,$(strip $(1)))
 $(strip $(1))-prep : output_files/prep-$(strip $(1)).done
 
 $(strip $(1))-qsys-ip-file-upgrade: pre-prep
-	$(MAKE) --no-print-directory ip-upgrade-helper
 	quartus_sh --ip_upgrade $(PROJECT_NAME) -revision $(strip $(1)) -mode all
 
 $(strip $(1))-ip-upgrade: pre-prep | output_files
@@ -187,14 +189,15 @@ output_files $(INSTALL_ROOT_BINARIES) $(INSTALL_ROOT_DESIGNS) $(INSTALL_ROOT_ART
 	mkdir -p $@
 
 output_files/pre-prep.done: | output_files
- 	# Write protect QPF so it doesn't get modified when switching revisions
-	chmod a-w $(PROJECT_NAME).qpf
 	touch $@
 
 output_files/prep-%.done: output_files/pre-prep.done | output_files
-	chmod a-w $(PROJECT_NAME).qpf
+ifeq ($(SIM_ENABLED),1)
 	flock --verbose output_files/ipgenerate.lock quartus_ipgenerate $(PROJECT_NAME) -c $* --simulation=verilog --synthesis=verilog --simulator=modelsim,vcsmx,riviera,xcelium --clear_ip_generation_dirs |& tee output_files/$*.ipgen.rpt
 	ip-setup-simulation --quartus-project=$(PROJECT_NAME) --revision=$* --output-directory=sim_setup_$* --simulator=modelsim,vcsmx,riviera,xcelium |& tee -a output_files/$*.ipgen.rpt
+else
+	flock --verbose output_files/ipgenerate.lock quartus_ipgenerate $(PROJECT_NAME) -c $* --synthesis=verilog --clear_ip_generation_dirs |& tee output_files/$*.ipgen.rpt
+endif
 	touch $@
 
 .PHONY: pre-prep
@@ -231,18 +234,21 @@ prep: $(ALL_PREP_TARGETS)
 # building the SW outside of building the FPGA design
 ifneq ($(RESTORE_INSTALL),1)
 output_files/%.sof: output_files/prep-%.done
-ifneq ($(USE_ELAB_ONLY_FLOW),1)
+ifeq ($(USE_ELAB_ONLY_FLOW),1)
+	quartus_syn $(PROJECT_NAME) -c $* --quick_elab
+else
 	quartus_sh --flow compile $(PROJECT_NAME) -c $*
+endif
+ifeq ($(USE_ASM_AND_POW_FLOW),1)
 	quartus_asm $(PROJECT_NAME) -c $*
 	quartus_pow $(PROJECT_NAME) -c $*
 	mv $*.qpta output_files/$*.qpta
 	@test -f $@ && echo "$@ found after compile flow!" || (echo "Error: $@ not found after compile flow!" && exit 1)
 else
-	quartus_syn $(PROJECT_NAME) -c $* --quick_elab
 	touch $@
 endif
 output_files/%.core.rbf: output_files/%.sof
-ifneq ($(USE_ELAB_ONLY_FLOW),1)
+ifeq ($(USE_ASM_AND_POW_FLOW),1)
 	quartus_pfg -c $< $@ -o hps=ON -o hps_core_only=ON
 else
 	touch $@
@@ -293,12 +299,6 @@ install : $(ALL_INSTALL_TARGETS)
 .PHONY: print-targets
 print-targets:
 	$(info $(ALL_TARGET_STEM_NAMES))
-
-# Run qsys-script only when a top-level Qsys system exists (VDS-only designs omit *_top.qsys)
-ip-upgrade-helper:
-ifneq ($(wildcard *_top.qsys),)
-	qsys-script --qpf=$(PROJECT_NAME) --script=qsys_update.tcl --system-file=$(wildcard *_top.qsys) --search-path="custom_ip/**/*, $$"
-endif
 
 ###############################################################################
 #                           SW Build Targets

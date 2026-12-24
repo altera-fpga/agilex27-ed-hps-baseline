@@ -9,7 +9,7 @@ COMMAND="${1:-}"
 
 if [[ -z "$COMMAND" ]]; then
     echo "Usage: $0 clean"
-    echo "       $0 <sdmmc|backdoor> <binaries_path>"
+    echo "       $0 <sdmmc|emmc|backdoor> <binaries_path>"
     exit 1
 fi
 
@@ -67,7 +67,8 @@ if [[ "$COMMAND" == "clean" ]]; then
             requirements.txt \
             simics \
             simics-riscfree \
-            targets
+            targets \
+            binaries
     )
     echo "[INFO] Cleanup complete."
     exit 0
@@ -86,8 +87,8 @@ if [[ "$BOOTMODE" == "sdmmc" ]]; then
     # Define image file paths
     UBOOT_FILE="$BINARIES_PATH/u-boot-spl-dtb.bin"
     SDMMC_IMAGE_FILE="$BINARIES_PATH/gsrd-console-image-agilex27.rootfs.wic"
-    if [[ ! -f "$SDMMC_IMAGE_FILE" && -f "$SCRIPT_DIR/gsrd-console-image-agilex27.rootfs.wic" ]]; then
-        SDMMC_IMAGE_FILE="$SCRIPT_DIR/gsrd-console-image-agilex27.rootfs.wic"
+    if [[ ! -f "$SDMMC_IMAGE_FILE" && -f "$BINARIES_PATH/sdcard.img" ]]; then
+        SDMMC_IMAGE_FILE="$BINARIES_PATH/sdcard.img"
     fi
 
     # Log setup
@@ -108,6 +109,37 @@ if [[ "$BOOTMODE" == "sdmmc" ]]; then
         [[ ! -f "$SIMICS_SCENARIO" ]] && echo "  - Simics scenario: $SIMICS_SCENARIO"
         [[ ! -f "$UBOOT_FILE" ]] && echo "  - U-Boot file: $UBOOT_FILE"
         [[ ! -f "$SDMMC_IMAGE_FILE" ]] && echo "  - SD image file: $SDMMC_IMAGE_FILE"
+        exit 1
+    fi
+elif [[ "$BOOTMODE" == "emmc" ]]; then
+    BOOTDIR="emmc_boot"
+    SIMICS_SCENARIO="$BOOTDIR/emmc_gsrd.simics"
+
+    # Define image file paths
+    UBOOT_FILE="$BINARIES_PATH/u-boot-spl-dtb.bin"
+    EMMC_IMAGE_FILE="$BINARIES_PATH/gsrd-console-image-agilex27.rootfs.wic"
+    if [[ ! -f "$EMMC_IMAGE_FILE" && -f "$SCRIPT_DIR/gsrd-console-image-agilex27.rootfs.wic" ]]; then
+        EMMC_IMAGE_FILE="$SCRIPT_DIR/gsrd-console-image-agilex27.rootfs.wic"
+    fi
+
+    # Log setup
+    echo "[INFO] Simics scenario: $SIMICS_SCENARIO"
+    echo "[INFO] U-Boot file: $UBOOT_FILE"
+    echo "[INFO] eMMC image file: $EMMC_IMAGE_FILE"
+
+    # Verify files and update Simics scenario
+    if [[ -f "$UBOOT_FILE" && -f "$EMMC_IMAGE_FILE" && -f "$SIMICS_SCENARIO" ]]; then
+        echo "[INFO] Updating Simics script: $SIMICS_SCENARIO"
+        sed -i \
+            -e "s|^\$hps_apu_fsbl_image_filename *= *\"[^\"]*\"|\$hps_apu_fsbl_image_filename = \"$UBOOT_FILE\"|" \
+            -e "s|^\$mmc_image_filename *= *\"[^\"]*\"|\$mmc_image_filename = \"$EMMC_IMAGE_FILE\"|" \
+            "$SIMICS_SCENARIO"
+        echo "[INFO] Simics script updated successfully."
+    else
+        echo "[WARN] Missing one or more required files:"
+        [[ ! -f "$SIMICS_SCENARIO" ]] && echo "  - Simics scenario: $SIMICS_SCENARIO"
+        [[ ! -f "$UBOOT_FILE" ]] && echo "  - U-Boot file: $UBOOT_FILE"
+        [[ ! -f "$EMMC_IMAGE_FILE" ]] && echo "  - eMMC image file: $EMMC_IMAGE_FILE"
         exit 1
     fi
 elif [[ "$BOOTMODE" == "backdoor" ]]; then
@@ -153,6 +185,10 @@ elif [[ "$BOOTMODE" == "backdoor" ]]; then
         [[ ! -f "$BACKDOOR_IMAGE_FILE" ]] && echo "  - Backdoor image file: $BACKDOOR_IMAGE_FILE"
         exit 1
     fi
+else
+    echo "[ERROR] Unknown boot mode: '$BOOTMODE'"
+    echo "Usage: $0 <sdmmc|emmc|backdoor> <binaries_path>"
+    exit 1
 fi
 
 # ============================

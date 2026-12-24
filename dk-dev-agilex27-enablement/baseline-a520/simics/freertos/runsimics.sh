@@ -45,7 +45,8 @@ if [[ "$COMMAND" == "clean" ]]; then
             requirements.txt \
             simics \
             simics-riscfree \
-            targets
+            targets \
+            binaries
     )
     echo "[INFO] Cleanup complete."
     exit 0

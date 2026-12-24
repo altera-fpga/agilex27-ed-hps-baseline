@@ -1,19 +1,21 @@
 set_global_assignment -name IP_SEARCH_PATHS "custom_ip/**/*"
 
-set_global_assignment -name FAMILY "Agilex 27"
 set_global_assignment -name TOP_LEVEL_ENTITY baseline_a520
-set_global_assignment -name LAST_QUARTUS_VERSION "26.3.0 Pro Edition"
+set_global_assignment -name LAST_QUARTUS_VERSION "27.1eap.0 Pro Edition"
 
-set_global_assignment -name DEVICE A27_WHITEBOARD_PART
+set_global_assignment -name DEVICE A27F031BN24AEFXR0
+set_global_assignment -name FAMILY "Agilex 27"
 
+# Flow assignments
 set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name FLOW_DISABLE_ASSEMBLER ON
 
 # Variant RTL source files
 set_global_assignment -name SYSTEMVERILOG_FILE baseline_a520.sv
 set_global_assignment -name SYSTEMVERILOG_FILE src/debounce.sv
 
 # Variant IP source files
-set_global_assignment -name IP_FILE ip/shell_subsys/sys_pll.ip
+set_global_assignment -name IP_FILE src/ip/shell_subsys/sys_pll.ip
 set_global_assignment -name VDS_FILE src/vds/baseline_top/baseline_top.vds -tag "vds::baseline_top"
 set_global_assignment -name VDS_IP_FILE src/vds/baseline_top/ip/baseline_top_u_sys_clock.ip -tag "vds::baseline_top"
 set_global_assignment -name VDS_IP_FILE src/vds/baseline_top/ip/baseline_top_u_sys_reset.ip -tag "vds::baseline_top"
@@ -36,7 +38,6 @@ set_global_assignment -name VDS_IP_FILE src/vds/fabric_subsys/ip/fabric_subsys_u
 set_global_assignment -name VDS_FILE src/vds/niosv_subsys/niosv_subsys.vds -tag "vds::niosv_subsys"
 set_global_assignment -name VDS_IP_FILE src/vds/niosv_subsys/ip/niosv_subsys_u_f2sdram_address_span_extender.ip -tag "vds::niosv_subsys"
 set_global_assignment -name VDS_IP_FILE src/vds/niosv_subsys/ip/niosv_subsys_u_fpga2hps_address_span_extender.ip -tag "vds::niosv_subsys"
-set_global_assignment -name VDS_IP_FILE src/vds/niosv_subsys/ip/niosv_subsys_u_jtag_avalon_master.ip -tag "vds::niosv_subsys"
 set_global_assignment -name VDS_IP_FILE src/vds/niosv_subsys/ip/niosv_subsys_u_jtag_uart.ip -tag "vds::niosv_subsys"
 set_global_assignment -name VDS_IP_FILE src/vds/niosv_subsys/ip/niosv_subsys_u_lwfpga2hps_address_span_extender.ip -tag "vds::niosv_subsys"
 set_global_assignment -name VDS_IP_FILE src/vds/niosv_subsys/ip/niosv_subsys_u_niosv_clock.ip -tag "vds::niosv_subsys"
@@ -50,3 +51,7 @@ set_global_assignment -name VDS_IP_FILE src/vds/shell_subsys/ip/shell_subsys_u_a
 set_global_assignment -name VDS_IP_FILE src/vds/shell_subsys/ip/shell_subsys_u_clks_and_rsts.ip -tag "vds::shell_subsys"
 set_global_assignment -name VDS_IP_FILE src/vds/shell_subsys/ip/shell_subsys_u_config.ip -tag "vds::shell_subsys"
 set_global_assignment -name VDS_IP_FILE src/vds/shell_subsys/ip/shell_subsys_u_mem_ss.ip -tag "vds::shell_subsys"
+set_global_assignment -name VDS_IP_FILE src/vds/niosv_subsys/ip/niosv_subsys_u_dbg_bridge_axi4.ip -tag "vds::niosv_subsys"
+
+# SDC file
+set_global_assignment -name SDC_FILE baseline_a520.sdc

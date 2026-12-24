@@ -9,7 +9,8 @@ These designs demonstrate the system integration between Hard Processor System (
 
 ## Baseline feature
 
-This is applicable to all designs.
+Common HPS and fabric features for shipped designs. Design READMEs call out exceptions
+(for example `ddrless` disables EMIF and omits the NiosV subsystem).
 
 - Hard Processor System (HPS) enablement and configuration
   - Enable dual core Arm Cortex-A520 processor
@@ -18,16 +19,18 @@ This is applicable to all designs.
   - HPS Clock and Reset
   - HPS FPGA Bridge and Interrupt
     - Note: The System MMU port in F2H and F2SDRAM bridges are disabled by default in baseline design, unless otherwise specified.
-- HPS EMIF configuration
+- HPS EMIF configuration (not used in `ddrless`)
 - System integration with FPGA IPs
   - Peripheral subsystem that consists of System ID, Programmable I/O (PIO) IP for controlling DIPSW, PushButton, and LEDs
   - Debug subsystem that consists of JTAG-to-Avalon Master IP to allow System-Console debug activity and FPGA content access through JTAG
   - 256KB of FPGA On-Chip Memory
-  - NiosV subsystem with Address Span Extender IP for F2SDRAM / F2H / LWF2H access
+  - NiosV subsystem with Address Span Extender IP for F2SDRAM / F2H / LWF2H access (baseline designs only)
 
 ## Dependency
 
-* Altera Quartus Prime 26.3
+* Altera Quartus Prime 27.1eap
+* Supported Altera Development Kit
+  - Agilex 27 Development Kit with HPS Enablement Expansion Board (OOBE)
 
 ## Tested Platform for the hardware Build Flow
 
@@ -37,7 +40,7 @@ This is applicable to all designs.
 
 Several tools are required to be in the path.
 
-* Altera Quartus Prime 26.3
+* Altera Quartus Prime 27.1eap
 * Python 3.11.5 (only required when using command line to build)
 
 ### Example Setup for Altera Quartus Prime tools
@@ -45,7 +48,7 @@ Several tools are required to be in the path.
 This is recommended, when using command line to build.
 
 ```bash
-export QUARTUS_ROOTDIR=~/alteraFPGA_pro/26.3/quartus
+export QUARTUS_ROOTDIR=~/alteraFPGA_pro/27.1eap/quartus
 ```
 
 Note: Adapt the path above to where Quartus Prime is installed.
@@ -72,7 +75,7 @@ cd dk-dev-agilex27-enablement/baseline-a520
 - Launch Quartus.
 - Open the project. Example: `dk-dev-agilex27-enablement/baseline-a520/top.qpf`
 - Click the play button to compile the design.
-- The compiled sof can be found in the `output_files` folder of the project path.
+- Compilation reports are under `output_files/`. A programming SOF or core RBF is generated only when Assembler is enabled for that design (see the design README; currently `USE_ASM_AND_POW_FLOW := 0`, so those files are empty placeholders).
 
 ### Notes
 
@@ -90,3 +93,4 @@ use the platform index link for devkit context.
 Platform index: [dk-dev-agilex27-enablement](dk-dev-agilex27-enablement/README.md)
 
 - [baseline-a520](dk-dev-agilex27-enablement/baseline-a520/README.md) — Baseline-A520; boots from Arm Cortex-A520 core 0
+- [ddrless](dk-dev-agilex27-enablement/ddrless/README.md) — DDR-less design; HPS EMIF disabled, no external DRAM interface

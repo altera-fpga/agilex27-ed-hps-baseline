@@ -5,6 +5,8 @@
 $hps_apu_fsbl_image_filename = "bl2.bin"
 $fip_image_filename = "fip.bin"
 $freertos_elf_filename = "freertos_hello_world.elf"
+$sdm_hmod_fw_image_filename = "binaries/sdm_hmod_fw/sdm_hmod_fw.hex"
+$iossm_hmod_fw_image_filename = "binaries/iossm_hmod_fw/iossm_hmod_fw.hex"
 $hps_boot_core = 0
 $create_hps_sd_card = FALSE
 $create_hps_sd_card1 = FALSE
@@ -15,13 +17,7 @@ $create_hps_apu_serial0_console = TRUE
 run-command-file "targets/agilex27-universal/agilex27-universal.simics"
 
 $hps_mem = $system.board.fpga.hps.apu.phys_mem
-$core0 = $system.board.fpga.hps.apu.mpu.cores[0]
 
 $hps_mem.load-file $fip_image_filename 0xB0000000
 $hps_mem.load-binary $freertos_elf_filename
 add-symbol-file $freertos_elf_filename
-
-# No SDM firmware runs to release the HPS, so start core 0 at BL2.
-$core0.set-pc 0x0
-penable $core0
-psel $core0
